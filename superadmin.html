@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamingBook | Painel Mestre SaaS</title>
+      <script>
+    document.write('<scr' + 'ipt src="https://cdn.' + 'tailwindcss.com"></scr' + 'ipt>');
+    document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.' + 'net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />');
+  </script>
+</head>
+<body class="bg-[#07090E] text-white antialiased min-h-screen p-4 sm:p-8">
+
+  <div id="loginBox" class="mx-auto mt-16 max-w-sm rounded-3xl border border-amber-500/40 bg-[#0F131C] p-6 shadow-2xl">
+    <div class="flex items-center gap-2.5">
+      <span class="grid h-10 w-10 place-items-center rounded-xl bg-amber-400 text-black font-black"><i class="fa-solid fa-layer-group"></i></span>
+      <div>
+        <h1 class="text-lg font-black text-white">Streaming<span class="text-amber-400">Book</span></h1>
+        <p class="text-[11px] text-zinc-400">Administração Geral SaaS</p>
+      </div>
+    </div>
+    <div class="mt-5 space-y-3">
+      <input type="password" id="masterPass" placeholder="Senha Mestre (padrão: book2026)" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-amber-400" />
+      <button onclick="entrarMaster()" class="w-full rounded-xl bg-amber-400 py-3 text-xs font-black text-black uppercase tracking-wider hover:bg-amber-300">Entrar no Sistema</button>
+    </div>
+  </div>
+
+  <div id="painelBox" class="mx-auto hidden max-w-5xl space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div>
+        <h1 class="text-2xl font-black text-white">Streaming<span class="text-amber-400">Book</span> • Lojas</h1>
+        <p class="text-xs text-zinc-400">Crie vitrines completas para revendedores e controle as assinaturas.</p>
+      </div>
+      <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-right">
+        <span class="block text-[10px] uppercase text-emerald-300">Lojas Ativas</span>
+        <strong id="qtdAtivas" class="text-lg font-black text-emerald-400">0</strong>
+      </div>
+    </div>
+
+    <div class="rounded-3xl border border-white/10 bg-[#0F131C] p-5 sm:p-6">
+      <h2 class="text-sm font-black uppercase tracking-wider text-amber-400 mb-4">+ Criar Novo Site para Revendedor</h2>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <input type="text" id="novoNome" placeholder="Nome da Marca (ex: MegaPlay TV)" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white" />
+        <input type="text" id="novoSlug" placeholder="Link único sem espaço (ex: megaplay)" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white" />
+        <input type="tel" id="novoZap" placeholder="WhatsApp com 55 (ex: 5582999999999)" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white" />
+        <input type="email" id="novoEmail" placeholder="E-mail de acesso do revendedor" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white" />
+        <input type="text" id="novoSenha" placeholder="Senha do painel ADM dele" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white" />
+        <select id="novoCor" class="rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-sm text-white">
+          <option value="gold">Cor: Dourado Premium</option>
+          <option value="emerald">Cor: Verde Esmeralda</option>
+          <option value="blue">Cor: Azul Royal</option>
+          <option value="purple">Cor: Roxo Neon</option>
+          <option value="red">Cor: Vermelho Cinema</option>
+          <option value="cyan">Cor: Azul Ciano</option>
+        </select>
+      </div>
+      <button onclick="criarRevendedor()" class="mt-4 rounded-xl bg-amber-400 px-6 py-3 text-xs font-black text-black uppercase hover:bg-amber-300">
+        <i class="fa-solid fa-rocket mr-1"></i> Criar Site Agora
+      </button>
+    </div>
+
+    <div id="listaLojas" class="space-y-3"></div>
+  </div>
+
+  <script>
+        const SUPA_URL = 'https://' + 'iyporlvfgvhseiurusdh.supabase.co';
+
+    const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5cG9ybHZmZ3Zoc2VpdXJ1c2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODkzNjgsImV4cCI6MjExMTk2NTM2OH0.qaGJCeQD1pueE5jyI2ZYpQg9EWx5nF9vgN0lWLURXwY';
+    const SENHA_MESTRE = 'book2026';
+
+    async function supa(path, opt = {}) {
+      const r = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
+        ...opt,
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation',
+          ...(opt.headers || {})
+        }
+      });
+      return r.ok ? r.json() : [];
+    }
+
+    function entrarMaster() {
+      if (document.getElementById('masterPass').value === SENHA_MESTRE) {
+        document.getElementById('loginBox').classList.add('hidden');
+        document.getElementById('painelBox').classList.remove('hidden');
+        carregarLojas();
+      } else {
+        alert('Senha incorreta!');
+      }
+    }
+
+    async function carregarLojas() {
+      const lojas = await supa('revendedores?order=criado_em.desc');
+      const ativas = lojas.filter(l => l.ativo).length;
+      document.getElementById('qtdAtivas').textContent = `${ativas} / ${lojas.length}`;
+
+      const baseSite = window.location.origin + window.location.pathname.replace('superadmin.html', 'index.html');
+      document.getElementById('listaLojas').innerHTML = lojas.map(l => {
+        const linkLoja = `${baseSite}?loja=${l.slug}`;
+        const linkAdm = `${baseSite}?loja=${l.slug}&adm=1`;
+        return `
+          <div class="flex flex-col justify-between gap-4 rounded-2xl border ${l.ativo ? 'border-white/10' : 'border-red-500/40'} bg-[#0F131C] p-4 sm:flex-row sm:items-center">
+            <div>
+              <div class="flex items-center gap-2">
+                <strong class="text-base text-white">${l.nome_marca}</strong>
+                <span class="rounded-full px-2 py-0.5 text-[10px] font-black ${l.ativo ? 'bg-emerald-500/20 text-emerald-400' : 'bg-red-500/20 text-red-400'}">${l.ativo ? 'ATIVO' : 'BLOQUEADO'}</span>
+              </div>
+              <p class="mt-1 text-xs text-zinc-400">Slug: <strong class="text-amber-400">${l.slug}</strong> • Senha ADM: <strong class="text-white">${l.senha}</strong> • Zap: ${l.whatsapp}</p>
+              <p class="mt-1 text-[11px] text-zinc-500 break-all">Site: <a href="${linkLoja}" target="_blank" class="text-sky-400 underline">${linkLoja}</a></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="navigator.clipboard.writeText('Seu site StreamingBook está pronto!\\n\\n🌐 Link do seu site: ${linkLoja}\\n⚙️ Painel ADM: ${linkAdm}\\n🔑 Senha ADM: ${l.senha}'); alert('Acesso copiado!')" class="rounded-xl bg-amber-400/15 border border-amber-400/40 px-3 py-2 text-xs font-bold text-amber-300">
+                <i class="fa-regular fa-copy mr-1"></i> Copiar Acesso
+              </button>
+              <button onclick="alternarStatus('${l.id}', ${!l.ativo})" class="rounded-xl ${l.ativo ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'} px-3 py-2 text-xs font-bold">
+                ${l.ativo ? 'Bloquear' : 'Ativar'}
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function criarRevendedor() {
+      const nome_marca = document.getElementById('novoNome').value.trim();
+      const slug = document.getElementById('novoSlug').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+      const whatsapp = document.getElementById('novoZap').value.replace(/\D/g, '');
+      const email = document.getElementById('novoEmail').value.trim();
+      const senha = document.getElementById('novoSenha').value.trim() || '1234';
+      const cor_tema = document.getElementById('novoCor').value;
+
+      if (!nome_marca || !slug || !email) return alert('Preencha Nome, Link único e E-mail!');
+
+      await supa('revendedores', {
+        method: 'POST',
+        body: JSON.stringify({ nome_marca, slug, whatsapp, email, senha, cor_tema })
+      });
+
+      document.getElementById('novoNome').value = '';
+      document.getElementById('novoSlug').value = '';
+      document.getElementById('novoZap').value = '';
+      document.getElementById('novoEmail').value = '';
+      document.getElementById('novoSenha').value = '';
+      carregarLojas();
+      alert('Site do revendedor criado com sucesso!');
+    }
+
+    async function alternarStatus(id, novoStatus) {
+      await supa(`revendedores?id=eq.${id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ativo: novoStatus })
+      });
+      carregarLojas();
+    }
+  </script>
+</body>
+</html>
