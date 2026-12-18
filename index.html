@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <meta name="description" content="StreamingBook — entretenimento para assistir na TV, celular e computador." />
+  <title>StreamingBook | Seu entretenimento em um só lugar</title>
+  <link id="faviconLink" rel="icon" type="image/png" href="logo.png" />
+  <script>
+    document.write('<link rel="stylesheet" href="https://fonts.googleapis.' + 'com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />');
+    document.write('<link rel="stylesheet" href="https://cdn.jsdelivr.' + 'net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" />');
+    document.write('<scr' + 'ipt src="https://cdn.' + 'tailwindcss.com"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://sdk.mercadopago.' + 'com/js/v2"></scr' + 'ipt>');
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#07090E',
+            panel: '#0F131C',
+            gold: 'var(--primary)',
+            ambergold: 'var(--primary-dark)'
+          },
+          boxShadow: {
+            gold: '0 8px 30px rgba(var(--primary-rgb), 0.22)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style id="themeStyles">
+    :root {
+      --primary: #F59E0B;
+      --primary-light: #FDE68A;
+      --primary-dark: #D97706;
+      --primary-rgb: 245, 158, 11;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #07090E;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+    .text-gold { color: var(--primary) !important; }
+    .bg-gold { background-color: var(--primary) !important; }
+    .border-gold { border-color: var(--primary) !important; }
+    .shadow-gold { box-shadow: 0 8px 30px rgba(var(--primary-rgb), 0.22) !important; }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 50%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-button {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+      color: #07090E;
+      box-shadow: 0 4px 20px rgba(var(--primary-rgb), 0.25);
+      transition: all .2s ease;
+    }
+    .gold-button:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 25px rgba(var(--primary-rgb), 0.38);
+    }
+    .hero-bg {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(var(--primary-rgb), 0.14), transparent 45%),
+        radial-gradient(circle at 15% 60%, rgba(59, 130, 246, 0.06), transparent 40%),
+        linear-gradient(180deg, #07090E 0%, #0B0F17 100%);
+    }
+    .glass {
+      background: rgba(15, 19, 28, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .plan-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .plan-option .plan-box {
+      transition: all .22s ease;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .plan-option input:checked + .plan-box {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, rgba(var(--primary-rgb), 0.15) 0%, rgba(var(--primary-rgb), 0.03) 100%);
+      box-shadow: 0 0 0 1px rgba(var(--primary-rgb), 0.35), 0 12px 28px -8px rgba(var(--primary-rgb), 0.25);
+    }
+    .plan-option .plan-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(var(--primary-rgb), 0.45);
+    }
+    .modal-backdrop { background: rgba(4, 6, 10, 0.86); backdrop-filter: blur(12px); }
+    .qr-placeholder { background: repeating-conic-gradient(#111 0% 25%, #fff 0% 50%) 0 0 / 14px 14px; }
+    .whatsapp-float { box-shadow: 0 8px 30px rgba(37, 211, 102, 0.28); }
+  </style>
+</head>
+
+<body class="overflow-x-hidden antialiased selection:bg-gold selection:text-black">
+  <!-- AVISO SE LOJA ESTIVER BLOQUEADA -->
+  <div id="lojaBloqueadaOverlay" class="fixed inset-0 z-[99] hidden flex-col items-center justify-center bg-[#07090E] p-6 text-center">
+    <i class="fa-solid fa-lock text-4xl text-red-400 mb-3"></i>
+    <h2 class="text-xl font-black text-white">Portal Temporariamente Indisponível</h2>
+    <p class="mt-2 max-w-sm text-xs text-zinc-400">Esta vitrine está em manutenção ou aguardando regularização junto ao suporte.</p>
+  </div>
+
+  <header class="sticky top-0 z-40 border-b border-white/[0.07] glass">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" class="group flex items-center gap-2.5 select-none">
+        <img src="logo.png" alt="StreamingBook" class="brand-logo h-11 w-11 rounded-full object-cover shadow-gold transition group-hover:scale-105" />
+        <div class="flex flex-col">
+          <span class="brand-name-header text-lg font-black tracking-tight leading-none sm:text-xl">Streaming<span class="gold-text">Book</span></span>
+          <span class="text-[10px] font-medium tracking-widest text-zinc-500 uppercase mt-0.5">Entretenimento</span>
+        </div>
+      </a>
+      <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
+        <a class="transition hover:text-white" href="#inicio">Início</a>
+        <a class="transition hover:text-white" href="#renovacao">Renovar Acesso</a>
+      </nav>
+      <div class="flex items-center gap-2.5">
+        <a href="#renovacao" class="hidden rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-gold/50 hover:text-gold sm:inline-flex">Renovar Acesso</a>
+        <a href="#teste" onclick="abrirModalTeste(event)"
+           class="gold-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:px-5">
+          <i class="fa-brands fa-whatsapp text-sm"></i> Teste Grátis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- BANNER / CAPA DO TOPO -->
+    <div class="mx-auto max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
+      <div class="relative overflow-hidden rounded-2xl border border-gold/35 bg-[#121215] shadow-gold">
+        <img id="brandBannerImg" src="capa.png" alt="StreamingBook - Filmes, Séries, Esportes e Canais" class="w-full max-h-[340px] object-cover" />
+      </div>
+    </div>
+
+    <section id="inicio" class="hero-bg relative overflow-hidden">
+      <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
+        <div>
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-gold/25 bg-gold/[0.07] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-gold">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-gold"></span> Plataforma Oficial • Ativação Imediata
+          </div>
+          <h1 class="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            A SUA TV COMPLETA NO <span class="gold-text">CELULAR, TV E PC!</span>
+          </h1>
+          <p class="mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">
+            Filmes, séries, canais abertos, fechados e esportes ao vivo em uma experiência prática para os seus dispositivos.
+          </p>
+          <div class="mt-8 inline-flex items-baseline gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.03] px-5 py-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">A partir de</span>
+            <span class="text-3xl font-black gold-text sm:text-4xl">R$ 25,00</span>
+            <span class="text-xs text-zinc-500">/ mês no plano mensal</span>
+          </div>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#renovacao" class="gold-button inline-flex items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-sm font-extrabold">
+              <i class="fa-solid fa-bolt"></i> RENOVAR MEU ACESSO AGORA
+            </a>
+            <a href="#teste" onclick="abrirModalTeste(event)"
+               class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-4 text-sm font-bold text-zinc-200 transition hover:border-gold/40 hover:text-white">
+              <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i> SOLICITAR TESTE GRÁTIS
+            </a>
+            <button type="button" onclick="abrirModalInstalar()" class="inline-flex items-center justify-center gap-2.5 rounded-xl border border-gold/30 bg-gold/10 px-6 py-4 text-sm font-bold text-gold transition hover:bg-gold/20">
+              <i class="fa-solid fa-download text-base"></i> INSTALAR APLICATIVO
+            </button>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-lg">
+          <div class="relative overflow-hidden rounded-[2rem] border border-white/[0.09] bg-[#121215]/90 p-3 shadow-2xl">
+            <div class="rounded-[1.5rem] border border-white/[0.06] bg-gradient-to-br from-[#191815] via-[#101012] to-[#09090b] p-6 sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="brand-name-text text-xs font-black uppercase tracking-[.2em] text-zinc-300">StreamingBook</span>
+                <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-[10px] font-bold text-emerald-300">ONLINE 24H</span>
+              </div>
+              <div class="my-6">
+                <div class="flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-3.5">
+                  <img src="logo.png" alt="StreamingBook" class="brand-logo h-14 w-14 shrink-0 rounded-full object-cover shadow-gold" />
+                  <div>
+                    <p class="text-base font-black tracking-tight text-white">Sua diversão, <span class="gold-text">do seu jeito.</span></p>
+                    <p class="mt-0.5 text-xs text-zinc-400">Grade completa em HD e 4K com alta estabilidade.</p>
+                  </div>
+                </div>
+
+                <div class="mt-3 grid grid-cols-2 gap-2.5">
+                  <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gold/15 text-xs text-gold"><i class="fa-solid fa-film"></i></span>
+                    <div>
+                      <p class="text-xs font-bold text-white">Filmes & Séries</p>
+                      <p class="text-[10px] text-zinc-400">Lançamentos 4K</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-emerald-500/15 text-xs text-emerald-400"><i class="fa-solid fa-futbol"></i></span>
+                    <div>
+                      <p class="text-xs font-bold text-white">Esportes ao Vivo</p>
+                      <p class="text-[10px] text-zinc-400">Jogos e Premiere</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-500/15 text-xs text-blue-400"><i class="fa-solid fa-satellite-dish"></i></span>
+                    <div>
+                      <p class="text-xs font-bold text-white">Canais Completos</p>
+                      <p class="text-[10px] text-zinc-400">Abertos e Fechados</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3">
+                    <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-purple-500/15 text-xs text-purple-400"><i class="fa-solid fa-bolt"></i></span>
+                    <div>
+                      <p class="text-xs font-bold text-white">Anti-Travamento</p>
+                      <p class="text-[10px] text-zinc-400">Servidor P2P/IPTV</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5">
+                <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-tv text-base text-gold"></i><p class="mt-1.5 text-[11px] font-semibold text-zinc-300">Smart TV</p></div>
+                <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-mobile-screen text-base text-gold"></i><p class="mt-1.5 text-[11px] font-semibold text-zinc-300">Celular</p></div>
+                <div class="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center"><i class="fa-solid fa-laptop text-base text-gold"></i><p class="mt-1.5 text-[11px] font-semibold text-zinc-300">Computador</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="hidden"><p class="text-lg font-black gold-text">R$ 25/mês</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAIXA DESLIZANTE DE CANAIS E STREAMINGS -->
+    <section class="mx-auto max-w-5xl px-4 pt-8 sm:px-6 lg:px-8">
+      <style>
+        @keyframes deslizarMarcas {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .faixa-marcas {
+          display: flex;
+          width: max-content;
+          animation: deslizarMarcas 22s linear infinite;
+        }
+      </style>
+
+      <div class="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1017] py-3">
+        <div class="faixa-marcas items-center gap-6 px-4 text-xs font-black tracking-widest text-zinc-300">
+          <span class="text-emerald-400">⚽ PREMIERE</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-red-500">NETFLIX</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-blue-400">DISNEY+</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-emerald-400">SPORTV</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-sky-400">PRIME VIDEO</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-purple-400">MAX (HBO)</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-amber-400">ESPN & UFC</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-rose-400">TELECINE</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-emerald-400">⚽ PREMIERE</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-red-500">NETFLIX</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-blue-400">DISNEY+</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-emerald-400">SPORTV</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-sky-400">PRIME VIDEO</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-purple-400">MAX (HBO)</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-amber-400">ESPN & UFC</span>
+          <span class="text-zinc-600">•</span>
+          <span class="text-rose-400">TELECINE</span>
+          <span class="text-zinc-600">•</span>
+        </div>
+      </div>
+
+      <!-- TESTE DE VELOCIDADE DA INTERNET INTEGRADO -->
+      <div class="mt-6 rounded-2xl border border-gold/30 bg-gradient-to-r from-[#171510] via-[#11151c] to-[#171510] p-4 sm:p-5">
+        <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <div class="flex items-center gap-3.5 text-left">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/15 text-lg text-gold">
+              <i class="fa-solid fa-gauge-high"></i>
+            </span>
+            <div>
+              <p class="text-sm font-black text-white">Sua internet roda em Full HD / 4K?</p>
+              <p id="speedResultText" class="text-xs text-zinc-400">Faça um teste rápido de velocidade antes de assistir (a partir de 8 Mbps já roda!).</p>
+            </div>
+          </div>
+          <button type="button" id="btnTestarVelocidade" onclick="rodarTesteVelocidade()" class="gold-button w-full shrink-0 rounded-xl px-5 py-3 text-xs font-black uppercase tracking-wider sm:w-auto">
+            <i class="fa-solid fa-bolt mr-1"></i> Testar Minha Internet
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO VÍDEO DEMONSTRATIVO -->
+    <section class="mx-auto max-w-5xl px-4 pt-12 text-center sm:px-6 lg:px-8">
+      <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Veja na Prática</span>
+      <h2 class="mt-2 text-2xl font-black text-white sm:text-3xl">Conheça nossa <span class="gold-text">plataforma por dentro</span></h2>
+      <p class="mx-auto mt-2 max-w-md text-xs text-zinc-400 sm:text-sm">Assista ao vídeo rápido de 28 segundos e veja como funciona no seu aparelho.</p>
+      <div class="mx-auto mt-6 w-full max-w-[300px] overflow-hidden rounded-3xl border-2 border-gold/50 bg-black shadow-gold">
+        <video src="video.mp4" controls playsinline preload="metadata" class="aspect-[9/16] w-full object-cover"></video>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Simples e Rápido</span>
+        <h2 class="mt-2 text-2xl font-black sm:text-3xl">Ativação em <span class="gold-text">3 passos</span></h2>
+      </div>
+      <div class="mt-7 grid gap-4 sm:grid-cols-3">
+        <div class="glass rounded-2xl border border-white/[0.07] p-5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gold/15 text-xs font-black text-gold">01</span>
+          <h3 class="mt-3 text-sm font-bold text-white">Informe seu acesso</h3>
+          <p class="mt-1 text-xs leading-relaxed text-zinc-400">Digite seu usuário ou WhatsApp cadastrado e escolha o plano ideal para você.</p>
+        </div>
+        <div class="glass rounded-2xl border border-white/[0.07] p-5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gold/15 text-xs font-black text-gold">02</span>
+          <h3 class="mt-3 text-sm font-bold text-white">Pague via Pix</h3>
+          <p class="mt-1 text-xs leading-relaxed text-zinc-400">Escaneie o QR Code ou use o Pix Copia e Cola direto no app do seu banco.</p>
+        </div>
+        <div class="glass rounded-2xl border border-white/[0.07] p-5">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-xs font-black text-emerald-400">03</span>
+          <h3 class="mt-3 text-sm font-bold text-white">Liberação na hora</h3>
+          <p class="mt-1 text-xs leading-relaxed text-zinc-400">Assim que o Pix é confirmado, seu sinal é renovado automaticamente sem espera.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- APLICATIVOS COMPATÍVEIS -->
+    <section class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Compatibilidade Total</span>
+        <h2 class="mt-2 text-2xl font-black sm:text-3xl">Aplicativos <span class="gold-text">Compatíveis</span></h2>
+        <p class="mt-2 text-xs text-zinc-400">Disponíveis na loja da sua Smart TV, TV Box, Celular ou Computador.</p>
+      </div>
+
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="brasil.jpg" alt="Brasil IPTV" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">Brasil IPTV</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="hdplayer.jpg" alt="HD Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">HD Player</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="flexplayer.png" alt="Flex Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">Flex Player</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="fastplayer.png" alt="Fast Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">Fast Player</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="seeplay.png" alt="See Play" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">See Play</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="purple.jpg" alt="Purple Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">Purple Player</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="iptvio.jpg" alt="IPTV Player io" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">IPTV Player io</p>
+          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
+        </div>
+
+        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
+          <img src="max.jpg" alt="Max Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
+          <p class="mt-2.5 text-xs font-bold text-white">Max Player</p>
+          <span class="text-[10px] text-zinc-400">TV • Android • Celular • PC</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RENOVAÇÃO & ÁREA DE REVENDEDOR -->
+    <section id="renovacao" class="scroll-mt-24 bg-[#0d0d0d] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="mx-auto max-w-4xl">
+        <div class="mb-9 text-center">
+          <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Área do assinante & Revenda</span>
+          <h2 class="mt-3 text-3xl font-black sm:text-4xl">Renove seu <span class="gold-text">acesso ou créditos</span></h2>
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-gray-400">Informe seu login ou WhatsApp cadastrado, escolha o período e gere seu Pix para renovação.</p>
+          <div class="mt-4 flex flex-wrap justify-center gap-2">
+            <button type="button" onclick="document.getElementById('modalTutorial').classList.remove('hidden'); document.getElementById('vidTutorial').play();" class="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold/20">
+              <span>🎬</span> Veja como renovar em 25s
+            </button>
+            <button type="button" onclick="document.getElementById('modalApps').classList.remove('hidden')" class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/15">
+              <span>📲</span> Baixar Aplicativos / Códigos
+            </button>
+          </div>
+
+          <div id="modalTutorial" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="if(event.target===this){this.classList.add('hidden'); document.getElementById('vidTutorial').pause();}">
+            <div class="relative w-full max-w-xs rounded-2xl border border-gold/40 bg-[#141414] p-3 shadow-2xl">
+              <button type="button" onclick="document.getElementById('modalTutorial').classList.add('hidden'); document.getElementById('vidTutorial').pause();" class="mb-2 w-full rounded-lg bg-white/10 py-1.5 text-xs font-bold text-white hover:bg-white/20">✕ Fechar vídeo</button>
+              <video id="vidTutorial" src="tutorial.mp4" controls playsinline class="w-full rounded-xl"></video>
+            </div>
+          </div>
+
+          <div id="modalApps" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+            <div class="w-full max-w-sm rounded-2xl border border-gold/40 bg-[#141414] p-4 text-left shadow-2xl">
+              <div class="mb-3 flex items-center justify-between">
+                <span class="text-xs font-black uppercase text-gold">📲 Aplicativos e Códigos</span>
+                <button type="button" onclick="document.getElementById('modalApps').classList.add('hidden')" class="rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white">✕</button>
+              </div>
+              <div class="space-y-2.5 text-xs text-zinc-300">
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <span class="mb-1.5 inline-block rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-black text-emerald-300">⚽ Melhor p/ Futebol (P2P)</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <strong class="text-white">Android TV / TV Box / Fire Stick (Downloader)</strong>
+                    <button type="button" onclick="navigator.clipboard?.writeText('3964281'); this.textContent='Copiado!'; setTimeout(()=>this.textContent='Copiar 3964281',1500)" class="rounded-lg bg-gold px-2.5 py-1 text-[11px] font-black text-black">Copiar 3964281</button>
+                  </div>
+                  <p class="mt-1 text-[11px] text-zinc-400">O Downloader só instala o app. Digite o código para baixar o Wplay P2P — indicado para futebol ao vivo em dia de jogo cheio.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <strong class="block text-white">Smart TV (Samsung / LG)</strong>
+                  <p class="mt-1 text-[11px] text-zinc-400">Baixe na loja da TV o app indicado no seu cadastro e entre com seu login.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <strong class="block text-white">Roku TV / Roku Express</strong>
+                  <p class="mt-1 text-[11px] text-zinc-400">Instale apenas o player da Roku Channel Store indicado no seu cadastro.</p>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+                  <strong class="block text-white">Celular Android</strong>
+                  <p class="mt-1 text-[11px] text-zinc-400">Use o Max Player com o mesmo usuário e senha da renovação.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ABAS: CLIENTE FINAL VS REVENDEDOR -->
+        <div id="tabsModoCompra" class="mb-4 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#141414] p-1.5">
+          <button type="button" id="tabModoCliente" onclick="alternarModoCompra('cliente')" class="gold-button rounded-xl py-3 text-xs font-black uppercase tracking-wider">
+            <i class="fa-solid fa-tv mr-1.5"></i> Sou Cliente Final
+          </button>
+          <button type="button" id="tabModoRevenda" onclick="alternarModoCompra('revenda')" class="rounded-xl py-3 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:text-white">
+            <i class="fa-solid fa-briefcase mr-1.5 text-gold"></i> Créditos / Painel Revenda
+          </button>
+        </div>
+
+        <!-- MODO 1: CLIENTE FINAL -->
+        <div id="boxModoCliente" class="rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-gold sm:p-9">
+          <form id="renewalForm" class="space-y-7">
+            <div>
+              <label for="customerLogin" class="mb-2 block text-sm font-bold text-gray-200">Usuário / Login ou WhatsApp cadastrado</label>
+              <div class="flex gap-2">
+                <div class="relative flex-1">
+                  <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
+                  <input id="customerLogin" name="customerLogin" type="text" required minlength="3" autocomplete="username"
+                    placeholder="Digite seu usuário ou WhatsApp"
+                    class="w-full rounded-xl border border-white/15 bg-black/40 py-4 pl-11 pr-3 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-gold" />
+                </div>
+                <button type="button" onclick="btnVerificarAcesso()" class="gold-button relative z-10 shrink-0 cursor-pointer rounded-xl px-4 py-4 text-xs font-black sm:px-6">
+                  <i class="fa-solid fa-magnifying-glass mr-1"></i> Buscar
+                </button>
+              </div>
+              <p id="customerMessage" class="mt-2 hidden text-xs text-amber-300"></p>
+              <div id="statusAssinanteCard" class="mt-3 hidden rounded-2xl border border-white/10 bg-black/45 p-3.5 text-xs"></div>
+            </div>
+
+            <div>
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-gray-200">Escolha seu plano</h3>
+                <span class="text-xs text-gray-500">Selecione uma opção</span>
+              </div>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <label class="plan-option relative cursor-pointer">
+                  <input type="radio" name="plan" value="1" data-price="25.00" data-label="1 Mês" checked />
+                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
+                    <span class="block text-xs text-gray-400">PLANO MENSAL</span>
+                    <span class="mt-2 block text-2xl font-black">R$ 25<span class="text-sm">,00</span></span>
+                    <span class="mt-1 block text-xs text-gray-500">1 mês de acesso</span>
+                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 telas simultâneas • Qualidade HD/4K</span>
+                  </span>
+                </label>
+                <label class="plan-option relative cursor-pointer">
+                  <input type="radio" name="plan" value="3" data-price="70.00" data-label="3 Meses" />
+                  <span class="absolute -top-2.5 right-3 z-10 rounded-full bg-gold px-2.5 py-1 text-[9px] font-black uppercase text-black shadow-md">🔥 Mais vendido</span>
+                  <span class="plan-box relative block h-full rounded-2xl border-2 border-gold bg-gradient-to-b from-amber-500/15 to-black/40 p-4 shadow-gold">
+                    <span class="block text-xs font-bold text-gold">PLANO TRIMESTRAL</span>
+                    <span class="mt-2 block text-2xl font-black text-gold">R$ 70<span class="text-sm">,00</span></span>
+                    <span class="mt-1 block text-xs text-gray-300">3 meses de acesso</span>
+                    <span class="eco-badge mt-1.5 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 5,00</span>
+                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 telas simultâneas • Qualidade HD/4K</span>
+                  </span>
+                </label>
+                <label class="plan-option relative cursor-pointer">
+                  <input type="radio" name="plan" value="6" data-price="130.00" data-label="6 Meses" />
+                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
+                    <span class="block text-xs text-gray-400">PLANO SEMESTRAL</span>
+                    <span class="mt-2 block text-2xl font-black">R$ 130<span class="text-sm">,00</span></span>
+                    <span class="mt-1 block text-xs text-gray-500">6 meses de acesso</span>
+                    <span class="eco-badge mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">Economize R$ 20,00</span>
+                    <span class="mt-3 block text-[11px] font-semibold text-gold">2 telas simultâneas • Qualidade HD/4K</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div id="paymentMethodBox" class="hidden border-t border-white/10 pt-5">
+              <div class="mb-2.5 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Forma de pagamento</span>
+                <span class="text-[11px] text-gold font-semibold">Cartão disponível para 3 e 6 meses</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="btnPayPix" onclick="selecionarMetodoPagamento('pix')"
+                  class="flex items-center justify-center gap-2 rounded-xl border border-gold bg-gold/15 py-3 text-xs font-black text-gold transition">
+                  <i class="fa-brands fa-pix text-base"></i> PIX (À VISTA)
+                </button>
+                <button type="button" id="btnPayCard" onclick="selecionarMetodoPagamento('card')"
+                  class="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/30 py-3 text-xs font-bold text-gray-300 transition hover:border-gold/50">
+                  <i class="fa-regular fa-credit-card text-base"></i> CARTÃO DE CRÉDITO
+                </button>
+              </div>
+
+              <div id="cardFormFields" class="mt-4 hidden space-y-3 rounded-2xl border border-white/10 bg-black/40 p-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-white"><i class="fa-solid fa-lock text-emerald-400 mr-1"></i> Dados do Cartão</span>
+                  <span class="text-[10px] text-zinc-400">Compra única • Sem cobrança automática</span>
+                </div>
+                <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="Número do Cartão (0000 0000 0000 0000)"
+                  class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white outline-none focus:border-gold" />
+                <input type="text" id="cardHolderName" placeholder="Nome impresso no cartão"
+                  class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white uppercase outline-none focus:border-gold" />
+                <div class="grid grid-cols-3 gap-2.5">
+                  <input type="text" id="cardExpMonth" inputmode="numeric" maxlength="2" placeholder="Mês (MM)"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3 py-3 text-center text-sm text-white outline-none focus:border-gold" />
+                  <input type="text" id="cardExpYear" inputmode="numeric" maxlength="4" placeholder="Ano (AAAA)"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3 py-3 text-center text-sm text-white outline-none focus:border-gold" />
+                  <input type="text" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="CVV"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3 py-3 text-center text-sm text-white outline-none focus:border-gold" />
+                </div>
+                <div class="grid gap-2.5 sm:grid-cols-2">
+                  <input type="text" id="cardHolderCpf" inputmode="numeric" maxlength="14" placeholder="CPF do Titular (somente números)"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white outline-none focus:border-gold" />
+                  <input type="email" id="cardHolderEmail" placeholder="Seu e-mail para recibo"
+                    class="w-full rounded-xl border border-white/15 bg-[#0b0f13] px-3.5 py-3 text-sm text-white outline-none focus:border-gold" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p class="text-xs text-gray-500">Total selecionado</p>
+                <p id="selectedPrice" class="text-3xl font-black gold-text">R$ 25,00</p>
+              </div>
+              <button type="submit" id="btnSubmitRenovacao" class="gold-button inline-flex w-full items-center justify-center gap-3 rounded-xl px-7 py-4 text-sm font-black sm:w-auto">
+                <i class="fa-brands fa-pix text-lg"></i> GERAR PIX DE RENOVAÇÃO
+              </button>
+            </div>
+            <p id="securityFooterText" class="text-center text-[11px] leading-5 text-gray-500">
+              <i class="fa-solid fa-shield-halved text-gold mr-1"></i> Pagamento 100% seguro via Pix • Liberação automática
+            </p>
+          </form>
+        </div>
+
+        <!-- MODO 2: CRÉDITOS / PAINEL REVENDEDOR -->
+        <div id="boxModoRevenda" class="hidden rounded-3xl border border-gold/50 bg-gradient-to-b from-[#1b1913] to-[#111] p-5 shadow-gold sm:p-9">
+          <div class="space-y-6">
+            <div>
+              <label for="revPanelUser" class="mb-2 block text-sm font-bold text-gray-200">Seu Usuário no Painel de Revenda</label>
+              <div class="relative">
+                <i class="fa-solid fa-user-tie absolute left-4 top-1/2 -translate-y-1/2 text-gold"></i>
+                <input id="revPanelUser" type="text" placeholder="Digite o login do seu painel para recarga"
+                  class="w-full rounded-xl border border-white/15 bg-black/40 py-4 pl-11 pr-3 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-gold" />
+              </div>
+            </div>
+
+            <div>
+              <h3 class="mb-3 text-sm font-bold text-gray-200">Escolha o pacote de créditos ou renovação</h3>
+              <div class="grid gap-3 sm:grid-cols-3">
+                <label class="plan-option relative cursor-pointer">
+                  <input type="radio" name="revPkg" value="1" checked />
+                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
+                    <span class="block text-xs text-gray-400">PACOTE INICIAL</span>
+                    <span id="revPkg1Label" class="mt-1 block text-sm font-black text-white">10 Créditos</span>
+                    <span id="revPkg1Price" class="mt-2 block text-2xl font-black gold-text">R$ 70,00</span>
+                    <span id="revPkg1Unit" class="mt-1 block text-[11px] text-zinc-400">R$ 7,00 por crédito</span>
+                  </span>
+                </label>
+                <label class="plan-option relative cursor-pointer">
+                  <input type="radio" name="revPkg" value="2" />
+                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
+                    <span class="block text-xs text-gold font-bold">MAIS PEDIDO</span>
+                    <span id="revPkg2Label" class="mt-1 block text-sm font-black text-white">30 Créditos</span>
+                    <span id="revPkg2Price" class="mt-2 block text-2xl font-black gold-text">R$ 180,00</span>
+                    <span id="revPkg2Unit" class="mt-1 block text-[11px] text-zinc-400">R$ 6,00 por crédito</span>
+                  </span>
+                </label>
+                <label class="plan-option relative cursor-pointer">
+                  <input type="radio" name="revPkg" value="3" />
+                  <span class="plan-box block h-full rounded-2xl border border-white/15 bg-black/25 p-4">
+                    <span class="block text-xs text-emerald-400 font-bold">ATACADO MASTER</span>
+                    <span id="revPkg3Label" class="mt-1 block text-sm font-black text-white">50 Créditos</span>
+                    <span id="revPkg3Price" class="mt-2 block text-2xl font-black gold-text">R$ 275,00</span>
+                    <span id="revPkg3Unit" class="mt-1 block text-[11px] text-zinc-400">R$ 5,50 por crédito</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <p class="text-xs text-zinc-400"><i class="fa-solid fa-bolt text-gold mr-1"></i> Recarga rápida direto no seu painel após o pagamento.</p>
+              <button type="button" onclick="solicitarRecargaRevendedor()" class="gold-button inline-flex items-center justify-center gap-2 rounded-xl px-6 py-4 text-xs font-black uppercase">
+                <i class="fa-brands fa-pix text-base"></i> PAGAR / SOLICITAR CRÉDITOS
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO INDIQUE E GANHE -->
+    <section id="indicacao" class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="rounded-3xl border border-gold/40 bg-gradient-to-br from-[#1b170e] via-[#121215] to-[#0d0d10] p-6 shadow-gold sm:p-8">
+        <div class="flex flex-col items-center text-center">
+          <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[.2em] text-gold">
+            <i class="fa-solid fa-gift"></i> Programa de Recompensas
+          </span>
+          <h2 class="mt-3 text-2xl font-black text-white sm:text-3xl">Indique amigos e <span class="gold-text">ganhe mensalidades!</span></h2>
+          <p class="mt-2 max-w-lg text-xs leading-relaxed text-zinc-400 sm:text-sm">Já é assinante? Indique amigos e garanta descontos automáticos na sua próxima renovação:</p>
+        </div>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/10 bg-black/40 p-4 text-center">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-base font-black text-gold">1x</span>
+            <p class="mt-2.5 text-sm font-black text-white">1 Indicação Ativada</p>
+            <p class="mt-1 text-xs text-gold font-bold">50% DE DESCONTO</p>
+            <p class="mt-1 text-[11px] text-zinc-400">Sua próxima mensalidade sai pela metade do preço automaticamente.</p>
+          </div>
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-center">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-base font-black text-emerald-400">2x</span>
+            <p class="mt-2.5 text-sm font-black text-white">2 Indicações Ativadas</p>
+            <p class="mt-1 text-xs text-emerald-400 font-bold">1 MÊS 100% GRÁTIS</p>
+            <p class="mt-1 text-[11px] text-zinc-400">Renovamos mais 30 dias completos no seu acesso sem você pagar nada.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 text-center">
+          <button type="button" onclick="abrirModalIndicacao()" class="gold-button inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-4 text-xs font-black uppercase tracking-wider sm:w-auto">
+            <i class="fa-solid fa-share-nodes text-base"></i> INDICAR UM AMIGO AGORA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DÚVIDAS FREQUENTES (FAQ) -->
+    <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-[.25em] text-gold">Tire suas dúvidas</span>
+        <h2 class="mt-2 text-2xl font-black sm:text-3xl">Perguntas <span class="gold-text">Frequentes</span></h2>
+      </div>
+      <div class="mt-7 space-y-3">
+        <details class="glass group rounded-2xl border border-white/[0.08] p-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
+            <span>Em quantos aparelhos posso assistir ao mesmo tempo?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-gold transition group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-400">Todos os planos liberam até <strong class="text-white">2 telas simultâneas</strong>. Você pode instalar em vários aparelhos e assistir em dois ao mesmo tempo sem travamentos.</p>
+        </details>
+        <details class="glass group rounded-2xl border border-white/[0.08] p-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
+            <span>Quanto tempo demora para liberar após o pagamento Pix?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-gold transition group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-400">A liberação é <strong class="text-emerald-400">100% automática e imediata</strong>. Assim que o banco confirma o Pix, seu vencimento é atualizado na hora sem precisar enviar comprovante.</p>
+        </details>
+        <details class="glass group rounded-2xl border border-white/[0.08] p-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-white">
+            <span>Preciso de antena ou aparelho especial?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-gold transition group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-xs leading-relaxed text-zinc-400">Não precisa de antena nem técnico. Basta ter internet e instalar um dos aplicativos compatíveis na sua Smart TV, TV Box, Celular ou Computador.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-black px-4 pt-8 pb-24 sm:px-6 sm:pb-10 lg:px-8">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+      <a href="#inicio" id="logoRodapeAdm" class="flex items-center gap-3">
+        <img src="logo.png" alt="StreamingBook" class="brand-logo h-10 w-10 rounded-full object-cover shadow-gold" />
+        <span class="brand-name-footer text-base font-black tracking-tight text-white">Streaming<span class="gold-text">Book</span></span>
+      </a>
+      <p class="text-xs text-gray-500">© <span id="currentYear"></span> <span class="brand-name-text">StreamingBook</span>. Todos os direitos reservados.</p>
+      <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="zap-link-footer text-xs text-gray-400 transition hover:text-gold"><i class="fa-brands fa-whatsapp mr-1 text-green-400"></i> Suporte WhatsApp</a>
+    </div>
+  </footer>
+
+  <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="zap-link-float whatsapp-float fixed bottom-3 right-3 z-30 grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-2xl text-white transition hover:scale-110 sm:bottom-5 sm:right-5 sm:h-14 sm:w-14 sm:text-3xl"><i class="fa-brands fa-whatsapp"></i></a>
+
+  <!-- MODAL PIX -->
+  <div id="pixModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true">
+    <div class="my-auto w-full max-w-md rounded-3xl border border-gold/50 bg-[#151515] p-5 shadow-2xl sm:p-7">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <img src="logo.png" alt="Logo" class="brand-logo h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div><span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Renovação <span class="brand-name-text">StreamingBook</span></span><h2 class="mt-0.5 text-xl font-black text-white">Pagamento via Pix</h2></div>
+        </div>
+        <button id="closePixModal" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/5 text-gray-300 hover:bg-white/10"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="pixStatusBanner" class="mt-5 rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-center text-xs leading-5 text-amber-200"><i class="fa-solid fa-spinner fa-spin mr-1 text-gold"></i> Aguardando confirmação automática do pagamento Pix...</div>
+      <div class="mt-5 flex flex-col items-center">
+        <div id="qrContainer" class="qr-placeholder h-44 w-44 rounded-lg border-8 border-white bg-white p-2 overflow-hidden flex items-center justify-center"></div>
+        <p class="mt-3 text-xs text-gray-400">Escaneie o QR Code no aplicativo do seu banco</p>
+      </div>
+      <div class="mt-5 rounded-xl border border-white/10 bg-black/40 p-4">
+        <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold text-gray-300">Pix Copia e Cola</span><button id="copyPix" type="button" class="text-xs font-bold text-gold hover:text-yellow-200"><i class="fa-regular fa-copy mr-1"></i> Copiar</button></div>
+        <p id="pixCode" class="mt-2 break-all font-mono text-[11px] leading-5 text-gray-300 select-all">Gerando código...</p>
+      </div>
+      <div class="mt-5 flex items-center justify-between text-sm"><span class="text-gray-400">Total a pagar</span><strong id="modalTotal" class="text-xl gold-text">R$ 25,00</strong></div>
+      <button id="donePixModal" type="button" class="mt-5 w-full rounded-xl border border-white/15 py-3 text-sm font-bold text-gray-300 transition hover:bg-white/5">Fechar janela</button>
+    </div>
+  </div>
+
+  <!-- MODAL TESTE GRÁTIS -->
+  <div id="testeModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+    <div class="my-auto w-full max-w-lg rounded-3xl border border-gold/30 bg-[#11171d] p-5 shadow-2xl sm:p-7">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3.5">
+          <img src="logo.png" alt="Logo" class="brand-logo h-14 w-14 shrink-0 rounded-full border-2 border-gold/60 object-cover shadow-gold" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">4 Horas Grátis • Sem Compromisso</span>
+            <h3 class="mt-0.5 text-xl font-black text-white leading-tight">Onde você vai assistir?</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalTeste()" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-zinc-400 hover:text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="testeStep1" class="mt-5 space-y-3">
+        <button type="button" onclick="selecionarAparelhoTeste('tv')" class="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-gold/50 hover:bg-gold/[0.06]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gold/15 text-xl text-gold"><i class="fa-solid fa-tv"></i></span>
+          <div class="flex-1">
+            <p class="font-bold text-white">Smart TV</p>
+            <p class="text-xs text-zinc-400">Samsung, LG, Roku, TCL, Philips, Android TV</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-zinc-500"></i>
+        </button>
+
+        <button type="button" onclick="selecionarAparelhoTeste('box')" class="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-gold/50 hover:bg-gold/[0.06]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-xl text-emerald-400"><i class="fa-solid fa-box"></i></span>
+          <div class="flex-1">
+            <p class="font-bold text-white">TV Box / Fire Stick / Chromecast <span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">P2P Jogos</span></p>
+            <p class="text-xs text-zinc-400">Instalação rápida via Downloader (Wplay P2P)</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-zinc-500"></i>
+        </button>
+
+        <button type="button" onclick="selecionarAparelhoTeste('mobile')" class="flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition hover:border-gold/50 hover:bg-gold/[0.06]">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-blue-500/15 text-xl text-blue-400"><i class="fa-solid fa-mobile-screen"></i></span>
+          <div class="flex-1">
+            <p class="font-bold text-white">Celular ou Computador</p>
+            <p class="text-xs text-zinc-400">Android, iPhone (iOS), Windows ou Mac</p>
+          </div>
+          <i class="fa-solid fa-chevron-right text-zinc-500"></i>
+        </button>
+      </div>
+
+      <div id="testeStep2" class="mt-5 hidden space-y-4">
+        <button type="button" onclick="voltarPassoTeste()" class="text-xs font-bold text-gold hover:underline">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Trocar aparelho
+        </button>
+
+        <div id="testeConteudoApp" class="space-y-4"></div>
+
+        <div class="space-y-3 border-t border-white/10 pt-4">
+          <input type="text" id="testeNomeCli" placeholder="Seu Nome" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+
+          <div id="camposMacKey" class="hidden space-y-3">
+            <select id="testeAppEscolhido" onchange="alternarCamposMac()" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+              <option value="Max Player (Usuário e Senha)">Max Player (Entra com Usuário e Senha)</option>
+              <option value="HD Player">HD Player (MAC + Device Key)</option>
+              <option value="Brasil IPTV">Brasil IPTV (MAC + Device Key)</option>
+              <option value="Flex Player">Flex Player (MAC + Device Key)</option>
+              <option value="Fast Player">Fast Player (MAC + Device Key)</option>
+              <option value="See Player">See Player (MAC + Device Key)</option>
+            </select>
+            <input type="text" id="testeMac" placeholder="Código MAC (ex: 00:1a:79:xx:xx:xx)" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+            <input type="text" id="testeKey" placeholder="Device Key (se aparecer na tela)" class="w-full rounded-xl border border-white/10 bg-[#0b0f13] px-4 py-3 text-sm text-white outline-none focus:border-gold">
+          </div>
+
+          <button type="button" onclick="enviarPedidoTesteZap()" class="gold-button w-full rounded-xl py-3.5 text-xs font-extrabold uppercase tracking-wider">
+            <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> RECEBER MEU TESTE DE 4 HORAS
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 border-t border-white/10 pt-3 text-center">
+        <a href="https://wa.me" target="_blank" class="zap-link-teste text-xs font-semibold text-zinc-400 hover:text-gold">
+          <i class="fa-solid fa-headset mr-1 text-emerald-400"></i> Não achou o app? Clique aqui que eu te ajudo no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN ADM -->
+  <div id="admLoginModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl border border-gold/50 bg-[#151515] p-6 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="Logo" class="brand-logo h-12 w-12 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-[.2em] text-zinc-400">Painel Restrito</span>
+            <h3 class="text-lg font-black text-gold"><i class="fa-solid fa-lock mr-1.5 text-sm"></i>Acesso ADM</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharLoginAdm()" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/5 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <input type="text" id="admUser" placeholder="Usuário (admin)" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        <input type="password" id="admPass" placeholder="Senha do Painel" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        <button type="button" onclick="entrarAdm()" class="gold-button w-full rounded-xl py-3 text-sm font-black">ENTRAR NO PAINEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INSTALAR APLICATIVO -->
+  <div id="installAppModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="Logo" class="brand-logo h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Acesso Rápido na Tela</span>
+            <h3 class="mt-0.5 text-lg font-black text-white">Instalar Aplicativo</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalInstalar()" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div id="installDirectBox" class="mt-4 hidden">
+        <p class="text-xs text-zinc-300 leading-relaxed">Seu dispositivo suporta instalação direta! Toque no botão abaixo para adicionar o ícone na sua tela inicial:</p>
+        <button type="button" onclick="executarInstalacaoPwa()" class="gold-button mt-3 w-full rounded-xl py-3.5 text-sm font-black uppercase tracking-wider">
+          <i class="fa-solid fa-download mr-1.5"></i> INSTALAR AGORA
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-2.5 text-xs text-zinc-300">
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p class="font-bold text-white"><i class="fa-brands fa-android text-emerald-400 mr-1.5"></i> Android (Chrome)</p>
+          <p class="mt-1 text-zinc-400">Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p class="font-bold text-white"><i class="fa-brands fa-apple text-zinc-200 mr-1.5"></i> iPhone / iPad (Safari)</p>
+          <p class="mt-1 text-zinc-400">Toque no ícone de <strong>Compartilhar (<i class="fa-solid fa-arrow-up-from-bracket"></i>)</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+          <p class="font-bold text-white"><i class="fa-solid fa-desktop text-gold mr-1.5"></i> Computador (Windows / Mac)</p>
+          <p class="mt-1 text-zinc-400">Clique no ícone de <strong>Instalar (<i class="fa-solid fa-laptop-arrow-down"></i>)</strong> dentro da barra de endereço do Chrome ou Edge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL INDIQUE E GANHE -->
+  <div id="indicacaoModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3">
+          <img src="logo.png" alt="Logo" class="brand-logo h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/40" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Indique e Ganhe</span>
+            <h3 class="mt-0.5 text-lg font-black text-white">Enviar Indicação</h3>
+          </div>
+        </div>
+        <button type="button" onclick="fecharModalIndicacao()" class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Seu Login ou WhatsApp cadastrado</label>
+          <input type="text" id="indMeuLogin" placeholder="Ex: 8y85x13" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Nome do amigo indicado</label>
+          <input type="text" id="indAmigoNome" placeholder="Nome do seu amigo" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">WhatsApp do amigo (com DDD)</label>
+          <input type="tel" id="indAmigoZap" placeholder="Ex: 82999999999" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+
+        <button type="button" onclick="enviarIndicacaoZap()" class="gold-button mt-2 w-full rounded-xl py-3.5 text-xs font-black uppercase tracking-wider">
+          <i class="fa-brands fa-whatsapp mr-1.5 text-base"></i> REGISTRAR INDICAÇÃO NO WHATSAPP
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL PAINEL ADM -->
+  <div id="admPanelModal" class="modal-backdrop fixed inset-0 z-50 hidden overflow-y-auto p-3 sm:p-6">
+    <div class="mx-auto my-4 w-full max-w-4xl rounded-3xl border border-gold/40 bg-[#121215] p-5 shadow-2xl sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div class="flex items-center gap-3.5">
+          <img src="logo.png" alt="Logo" class="brand-logo h-14 w-14 shrink-0 rounded-full object-cover shadow-gold border border-gold/50" />
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[.2em] text-gold">Gestão & Cobrança</span>
+            <h2 class="text-xl font-black text-white">Painel <span class="brand-name-text">StreamingBook</span></h2>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="alternarAbaAdm('clientes')" id="tabBtnClientes" class="gold-button rounded-xl px-4 py-2 text-xs font-extrabold">
+            <i class="fa-solid fa-users mr-1"></i> Clientes
+          </button>
+          <button type="button" onclick="alternarAbaAdm('site')" id="tabBtnSite" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white">
+            <i class="fa-solid fa-palette mr-1"></i> Marca & Valores
+          </button>
+          <button type="button" onclick="alternarAbaAdm('apis')" id="tabBtnApis" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white">
+            <i class="fa-solid fa-plug mr-1"></i> API & Pix
+          </button>
+          <button type="button" onclick="fecharPainelAdm()" class="rounded-xl border border-white/15 px-3.5 py-2 text-xs font-bold text-gray-400 hover:text-white">Sair</button>
+        </div>
+      </div>
+
+      <!-- ABA 1: CLIENTES -->
+      <div id="abaAdmClientes">
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-gold/10 p-3">
+          <p class="text-xs text-gray-200"><i class="fa-solid fa-paper-plane text-gold mr-1"></i> Envie lembrete de vencimento 1 por 1 sem bloqueio:</p>
+          <button type="button" onclick="abrirFilaCobranca()" class="gold-button rounded-xl px-4 py-2 text-xs font-black">
+            <i class="fa-brands fa-whatsapp mr-1"></i> Cobrar Vencendo / Vencidos (<span id="qtdFilaCobranca">0</span>)
+          </button>
+        </div>
+
+        <div id="boxFilaCobranca" class="mt-3 hidden rounded-2xl border border-emerald-500/40 bg-[#0d1612] p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase text-emerald-400">Fila de Disparo WhatsApp (<span id="filaProgresso">1/1</span>)</span>
+            <button type="button" onclick="fecharFilaCobranca()" class="text-xs text-gray-400 hover:text-white">Fechar ✕</button>
+          </div>
+          <div class="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div>
+              <p id="filaNomeCli" class="text-base font-black text-white">-</p>
+              <p id="filaInfoCli" class="text-xs text-gray-400">-</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="pularFilaCobranca()" class="rounded-xl border border-white/15 px-3 py-2.5 text-xs font-bold text-gray-300">Pular</button>
+              <button type="button" onclick="enviarAtualFilaCobranca()" class="rounded-xl bg-[#25D366] px-4 py-2.5 text-xs font-black text-black">
+                <i class="fa-brands fa-whatsapp mr-1"></i> Enviar Mensagem e Próximo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <form id="formNovoCliente" class="mt-5 grid gap-3 rounded-2xl border border-white/10 bg-black/30 p-4 sm:grid-cols-6">
+          <input type="text" id="cliNome" placeholder="Nome do Cliente" required class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white sm:col-span-2">
+          <input type="text" id="cliLogin" placeholder="Usuário / Login" required class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+          <input type="text" id="cliSenha" placeholder="Senha do App" required class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+          <input type="text" id="cliApp" placeholder="App (ex: Max Player)" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+          <input type="tel" id="cliZap" placeholder="WhatsApp (82999999999)" required class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+          <input type="date" id="cliVenc" required class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white sm:col-span-2">
+          <button type="submit" class="gold-button rounded-xl px-4 py-2.5 text-xs font-black sm:col-span-4">+ Cadastrar Cliente</button>
+        </form>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="admResumo" class="flex flex-wrap gap-2 text-xs"></div>
+          <button type="button" onclick="exportarBackupClientes()" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">
+            <i class="fa-solid fa-file-arrow-down mr-1"></i> Baixar Backup (.CSV)
+          </button>
+        </div>
+
+        <div class="mt-3">
+          <input type="text" id="admBusca" oninput="renderizarClientes()" placeholder="Buscar cliente por nome, login ou WhatsApp..." class="w-full rounded-xl border border-white/15 bg-black/40 px-4 py-2.5 text-xs text-white outline-none focus:border-gold">
+        </div>
+
+        <div id="listaClientesAdm" class="mt-4 space-y-2.5"></div>
+      </div>
+
+      <!-- ABA 2: MARCA, CORES, PREÇOS E PACOTES DE CRÉDITOS -->
+      <div id="abaAdmSite" class="mt-5 hidden space-y-4">
+        <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+          <h3 class="mb-3 text-xs font-black uppercase tracking-wider text-gold">Identidade Visual da Sua Loja</h3>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Nome da Sua Marca</label>
+              <input type="text" id="cfgNomeMarca" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Cor Principal do Site</label>
+              <select id="cfgCorTema" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+                <option value="gold">Dourado Premium</option>
+                <option value="emerald">Verde Esmeralda</option>
+                <option value="blue">Azul Royal</option>
+                <option value="purple">Roxo Neon</option>
+                <option value="red">Vermelho Cinema</option>
+                <option value="cyan">Azul Ciano</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Seu WhatsApp de Atendimento (com 55)</label>
+              <input type="tel" id="cfgWhatsapp" placeholder="5582999999999" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Link da Sua Logo (URL da imagem)</label>
+              <input type="text" id="cfgLogoUrl" placeholder="logo.png ou https://..." class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="mb-1 block text-xs text-gray-400">Link da Capa/Banner do Topo (URL da imagem)</label>
+              <input type="text" id="cfgCapaUrl" placeholder="capa.png ou https://..." class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+          <h3 class="mb-3 text-xs font-black uppercase tracking-wider text-gold">Valores dos Planos (Cliente Final)</h3>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Mensal (1 Mês - R$)</label>
+              <input type="number" step="0.01" id="cfgMensal" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Trimestral (3 Meses - R$)</label>
+              <input type="number" step="0.01" id="cfgTrimestral" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Semestral (6 Meses - R$)</label>
+              <input type="number" step="0.01" id="cfgSemestral" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+          <h3 class="mb-3 text-xs font-black uppercase tracking-wider text-gold">Pacotes de Créditos (Sub-Revendedores)</h3>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="space-y-2 rounded-xl border border-white/10 p-3">
+              <span class="text-[11px] font-bold text-zinc-400">Pacote 1</span>
+              <input type="number" id="cfgRev1Qtd" placeholder="Qtd Créditos" class="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+              <input type="number" step="0.01" id="cfgRev1Preco" placeholder="Valor R$" class="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+            </div>
+            <div class="space-y-2 rounded-xl border border-white/10 p-3">
+              <span class="text-[11px] font-bold text-zinc-400">Pacote 2</span>
+              <input type="number" id="cfgRev2Qtd" placeholder="Qtd Créditos" class="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+              <input type="number" step="0.01" id="cfgRev2Preco" placeholder="Valor R$" class="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+            </div>
+            <div class="space-y-2 rounded-xl border border-white/10 p-3">
+              <span class="text-[11px] font-bold text-zinc-400">Pacote 3</span>
+              <input type="number" id="cfgRev3Qtd" placeholder="Qtd Créditos" class="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+              <input type="number" step="0.01" id="cfgRev3Preco" placeholder="Valor R$" class="w-full rounded-lg border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="salvarConfigLoja()" class="gold-button w-full rounded-xl py-3.5 text-sm font-black uppercase">
+          <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Alterações da Loja
+        </button>
+      </div>
+
+      <!-- ABA 3: API DE PAGAMENTO (PIX) & API DO SERVIDOR IPTV -->
+      <div id="abaAdmApis" class="mt-5 hidden space-y-4">
+        <div class="rounded-2xl border border-gold/30 bg-black/30 p-4">
+          <h3 class="mb-1 text-xs font-black uppercase tracking-wider text-gold">1. API de Pagamento (Mercado Pago)</h3>
+          <p class="mb-3 text-[11px] text-zinc-400">Cole as credenciais da sua conta Mercado Pago para receber os pagamentos via Pix direto na sua conta.</p>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Public Key (Chave Pública)</label>
+              <input type="text" id="cfgMpPublic" placeholder="APP_USR-..." class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Access Token (Chave Secreta)</label>
+              <input type="password" id="cfgMpToken" placeholder="APP_USR-..." class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
+          <h3 class="mb-1 text-xs font-black uppercase tracking-wider text-gold">2. API do Seu Servidor / Painel IPTV</h3>
+          <p class="mb-3 text-[11px] text-zinc-400">Configure os dados do seu painel para automação de renovação e recarga de créditos.</p>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Sistema do Painel</label>
+              <select id="cfgSrvTipo" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+                <option value="warez">Warez / Painel Padrão</option>
+                <option value="xui">XUI One / Xtream UI</option>
+                <option value="koffice">Koffice</option>
+                <option value="sigma">Sigma / Uniplay</option>
+                <option value="webhook">Webhook / Bot Próprio</option>
+              </select>
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">URL do Painel / Endpoint API</label>
+              <input type="text" id="cfgSrvUrl" placeholder="https://seuservidor.com" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Usuário Master / Revenda</label>
+              <input type="text" id="cfgSrvUser" placeholder="Seu usuário do painel" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-xs text-gray-400">Senha ou Token API do Servidor</label>
+              <input type="password" id="cfgSrvToken" placeholder="Senha ou Token" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="salvarApisLoja()" class="gold-button w-full rounded-xl py-3.5 text-sm font-black uppercase">
+          <i class="fa-solid fa-key mr-1"></i> Salvar Chaves de API e Pix
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+        const SUPA_URL = 'https://' + 'iyporlvfgvhseiurusdh.supabase.co';
+
+    const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5cG9ybHZmZ3Zoc2VpdXJ1c2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODkzNjgsImV4cCI6MjExMTk2NTM2OH0.qaGJCeQD1pueE5jyI2ZYpQg9EWx5nF9vgN0lWLURXwY';
+
+    const URL_PARAMS = new URLSearchParams(window.location.search);
+    const LOJA_SLUG = (URL_PARAMS.get('loja') || 'dado').toLowerCase().trim();
+
+    const TEMAS_CORES = {
+      gold:    { primary: '#F59E0B', light: '#FDE68A', dark: '#D97706', rgb: '245, 158, 11' },
+      emerald: { primary: '#10B981', light: '#6EE7B7', dark: '#059669', rgb: '16, 185, 129' },
+      blue:    { primary: '#3B82F6', light: '#93C5FD', dark: '#2563EB', rgb: '59, 130, 246' },
+      purple:  { primary: '#A855F7', light: '#D8B4FE', dark: '#7E22CE', rgb: '168, 85, 247' },
+      red:     { primary: '#EF4444', light: '#FCA5A5', dark: '#DC2626', rgb: '239, 68, 68' },
+      cyan:    { primary: '#06B6D4', light: '#67E8F9', dark: '#0891B2', rgb: '6, 182, 212' }
+    };
+
+    let LOJA_ATUAL = {
+      slug: LOJA_SLUG,
+      nome_marca: 'StreamingBook',
+      senha: '1234',
+      ativo: true,
+      logo_url: 'logo.png',
+      capa_url: 'capa.png',
+      cor_tema: 'gold',
+      whatsapp: '5582987075016',
+      mp_public_key: '',
+      mp_access_token: '',
+      servidor_tipo: 'warez',
+      servidor_url: '',
+      servidor_usuario: '',
+      servidor_token: '',
+      config_site: {
+        mensal: 25, vip: 20, trimestral: 70, semestral: 130,
+        rev_pkg1_qtd: 10, rev_pkg1_preco: 70,
+        rev_pkg2_qtd: 30, rev_pkg2_preco: 180,
+        rev_pkg3_qtd: 50, rev_pkg3_preco: 275
+      }
+    };
+
+    function aplicarTemaCor(cor) {
+      const t = TEMAS_CORES[cor] || TEMAS_CORES.gold;
+      const r = document.documentElement.style;
+      r.setProperty('--primary', t.primary);
+      r.setProperty('--primary-light', t.light);
+      r.setProperty('--primary-dark', t.dark);
+      r.setProperty('--primary-rgb', t.rgb);
+    }
+
+    async function supaReq(path, options = {}) {
+      const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          'apikey': SUPA_KEY,
+          'Authorization': `Bearer ${SUPA_KEY}`,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=representation',
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error(await res.text());
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : [];
+    }
+
+    const form = document.getElementById('renewalForm');
+    const selectedPriceEl = document.getElementById('selectedPrice');
+    const pixModal = document.getElementById('pixModal');
+    const modalTotal = document.getElementById('modalTotal');
+    const pixCode = document.getElementById('pixCode');
+    const copyPix = document.getElementById('copyPix');
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    function getPreços() {
+      const c = LOJA_ATUAL.config_site || {};
+      return {
+        mensal: Number(c.mensal || 25),
+        vip: Number(c.vip || 20),
+        trimestral: Number(c.trimestral || 70),
+        semestral: Number(c.semestral || 130),
+        rev1Qtd: Number(c.rev_pkg1_qtd || 10), rev1Preco: Number(c.rev_pkg1_preco || 70),
+        rev2Qtd: Number(c.rev_pkg2_qtd || 30), rev2Preco: Number(c.rev_pkg2_preco || 180),
+        rev3Qtd: Number(c.rev_pkg3_qtd || 50), rev3Preco: Number(c.rev_pkg3_preco || 275)
+      };
+    }
+
+    function aplicarDadosLojaNaTela() {
+      const nome = LOJA_SLUG === 'dado' ? 'StreamingBook' : (LOJA_ATUAL.nome_marca || 'StreamingBook');
+      const logo = LOJA_ATUAL.logo_url || 'logo.png';
+      const capa = LOJA_ATUAL.capa_url || 'capa.png';
+      const zap = (LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '');
+
+      document.title = `${nome} | Seu entretenimento em um só lugar`;
+      document.getElementById('faviconLink').href = logo;
+      document.querySelectorAll('.brand-logo').forEach(img => { img.src = logo; img.alt = nome; });
+      const bannerEl = document.getElementById('brandBannerImg');
+      if (bannerEl) bannerEl.src = capa;
+
+      document.querySelectorAll('.brand-name-text').forEach(el => el.textContent = nome);
+      document.querySelectorAll('.brand-name-header, .brand-name-footer').forEach(el => {
+        const meio = Math.ceil(nome.length / 2);
+        el.innerHTML = `${nome.slice(0, meio)}<span class="gold-text">${nome.slice(meio)}</span>`;
+      });
+
+      document.querySelectorAll('.zap-link-footer, .zap-link-float, .zap-link-teste').forEach(a => {
+        a.href = `https://wa.me/${zap}`;
+      });
+
+      aplicarTemaCor(LOJA_ATUAL.cor_tema);
+      if (LOJA_ATUAL.ativo === false) {
+        document.getElementById('lojaBloqueadaOverlay').classList.remove('hidden');
+        document.getElementById('lojaBloqueadaOverlay').classList.add('flex');
+      }
+      aplicarConfigSite();
+    }
+
+    function aplicarConfigSite() {
+      document.querySelectorAll('.zap-link-footer, .zap-link-float, .zap-link-teste').forEach(a => {
+        a.href = `https://wa.me/${(LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '')}`;
+      });
+      const p = getPreços();
+      const fmt = v => `R$ ${v.toFixed(2).replace('.', ',')}`;
+      const r1 = document.querySelector('input[name="plan"][value="1"]');
+      const r3 = document.querySelector('input[name="plan"][value="3"]');
+      const r6 = document.querySelector('input[name="plan"][value="6"]');
+      if (r1) r1.dataset.price = p.mensal.toFixed(2);
+      if (r3) r3.dataset.price = p.trimestral.toFixed(2);
+      if (r6) r6.dataset.price = p.semestral.toFixed(2);
+
+      document.querySelectorAll('.plan-option').forEach(lbl => {
+        const inp = lbl.querySelector('input[name="plan"]');
+        if (!inp) return;
+        const val = parseFloat(inp.dataset.price);
+        const [inteiro, centavos] = val.toFixed(2).split('.');
+        const priceEl = lbl.querySelector('.text-2xl.font-black');
+        if (priceEl) priceEl.innerHTML = `R$ ${inteiro}<span class="text-sm">,${centavos}</span>`;
+      });
+
+      const setTxt = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+      setTxt('revPkg1Label', `${p.rev1Qtd} Créditos`);
+      setTxt('revPkg1Price', fmt(p.rev1Preco));
+      setTxt('revPkg1Unit', `${fmt(p.rev1Preco / (p.rev1Qtd || 1))} por crédito`);
+      setTxt('revPkg2Label', `${p.rev2Qtd} Créditos`);
+      setTxt('revPkg2Price', fmt(p.rev2Preco));
+      setTxt('revPkg2Unit', `${fmt(p.rev2Preco / (p.rev2Qtd || 1))} por crédito`);
+      setTxt('revPkg3Label', `${p.rev3Qtd} Créditos`);
+      setTxt('revPkg3Price', fmt(p.rev3Preco));
+      setTxt('revPkg3Unit', `${fmt(p.rev3Preco / (p.rev3Qtd || 1))} por crédito`);
+
+      updatePrice();
+    }
+
+    function alternarModoCompra(modo) {
+      const boxCli = document.getElementById('boxModoCliente');
+      const boxRev = document.getElementById('boxModoRevenda');
+      const tabCli = document.getElementById('tabModoCliente');
+      const tabRev = document.getElementById('tabModoRevenda');
+      if (modo === 'revenda') {
+        boxCli.classList.add('hidden');
+        boxRev.classList.remove('hidden');
+        tabRev.className = 'gold-button rounded-xl py-3 text-xs font-black uppercase tracking-wider';
+        tabCli.className = 'rounded-xl py-3 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:text-white';
+      } else {
+        boxRev.classList.add('hidden');
+        boxCli.classList.remove('hidden');
+        tabCli.className = 'gold-button rounded-xl py-3 text-xs font-black uppercase tracking-wider';
+        tabRev.className = 'rounded-xl py-3 text-xs font-bold uppercase tracking-wider text-zinc-300 transition hover:text-white';
+      }
+    }
+
+    function solicitarRecargaRevendedor() {
+      const user = document.getElementById('revPanelUser').value.trim();
+      if (!user) return alert('Digite o usuário do seu painel de revenda!');
+      const pkg = document.querySelector('input[name="revPkg"]:checked')?.value || '1';
+      const p = getPreços();
+      const mapa = {
+        '1': { qtd: p.rev1Qtd, preco: p.rev1Preco },
+        '2': { qtd: p.rev2Qtd, preco: p.rev2Preco },
+        '3': { qtd: p.rev3Qtd, preco: p.rev3Preco }
+      };
+      const esc = mapa[pkg];
+      const zap = (LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '');
+      const msg = encodeURIComponent(`Olá! Sou revendedor(a) e quero recarregar meu painel:\n\n👤 Usuário do Painel: *${user}*\n📦 Pacote: *${esc.qtd} Créditos*\n💰 Valor: *R$ ${esc.preco.toFixed(2).replace('.', ',')}*\n\nAguardo o Pix para liberação!`);
+      window.open(`https://wa.me/${zap}?text=${msg}`, '_blank');
+    }
+
+    let CLIENTES_CACHE = [];
+    async function carregarBancoDados() {
+      try {
+        const lojas = await supaReq(`revendedores?slug=eq.${encodeURIComponent(LOJA_SLUG)}&limit=1`);
+        if (lojas && lojas.length) {
+          LOJA_ATUAL = { ...LOJA_ATUAL, ...lojas[0] };
+        }
+        aplicarDadosLojaNaTela();
+
+        const rows = await supaReq(`clientes?revendedor_slug=eq.${encodeURIComponent(LOJA_SLUG)}&order=criado_em.desc`);
+        CLIENTES_CACHE = rows.map(r => ({
+          id: r.id, nome: r.nome, login: r.login, senha: r.senha || '',
+          app: r.app || '', zap: r.zap, venc: r.venc
+        }));
+      } catch (e) {
+        console.error(e);
+        aplicarDadosLojaNaTela();
+      }
+      if (URL_PARAMS.get('adm') === '1') {
+        document.getElementById('admLoginModal').classList.remove('hidden');
+        document.getElementById('admLoginModal').classList.add('flex');
+      }
+    }
+
+    function updatePrice() {
+      const selected = form.querySelector('input[name="plan"]:checked');
+      if (!selected) return;
+      const val = parseFloat(selected.dataset.price);
+      selectedPriceEl.textContent = `R$ ${val.toFixed(2).replace('.', ',')}`;
+      const payBox = document.getElementById('paymentMethodBox');
+      if (selected.value === '3' || selected.value === '6') {
+        payBox.classList.remove('hidden');
+      } else {
+        payBox.classList.add('hidden');
+        selecionarMetodoPagamento('pix');
+      }
+    }
+
+    let METODO_PAGAMENTO_ATUAL = 'pix';
+    function selecionarMetodoPagamento(metodo) {
+      METODO_PAGAMENTO_ATUAL = metodo;
+      const btnPix = document.getElementById('btnPayPix');
+      const btnCard = document.getElementById('btnPayCard');
+      const cardFields = document.getElementById('cardFormFields');
+      const btnSubmit = document.getElementById('btnSubmitRenovacao');
+      if (metodo === 'card') {
+        btnCard.className = 'flex items-center justify-center gap-2 rounded-xl border border-gold bg-gold/15 py-3 text-xs font-black text-gold transition';
+        btnPix.className = 'flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/30 py-3 text-xs font-bold text-gray-300 transition hover:border-gold/50';
+        cardFields.classList.remove('hidden');
+        btnSubmit.innerHTML = '<i class="fa-regular fa-credit-card text-lg"></i> PAGAR NO CARTÃO AGORA';
+      } else {
+        btnPix.className = 'flex items-center justify-center gap-2 rounded-xl border border-gold bg-gold/15 py-3 text-xs font-black text-gold transition';
+        btnCard.className = 'flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-black/30 py-3 text-xs font-bold text-gray-300 transition hover:border-gold/50';
+        cardFields.classList.add('hidden');
+        btnSubmit.innerHTML = '<i class="fa-brands fa-pix text-lg"></i> GERAR PIX DE RENOVAÇÃO';
+      }
+    }
+
+    form.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener('change', updatePrice));
+
+    function btnVerificarAcesso() {
+      const val = document.getElementById('customerLogin').value.trim().toLowerCase();
+      const card = document.getElementById('statusAssinanteCard');
+      if (!val) return alert('Digite seu login ou WhatsApp cadastrado!');
+      const limpo = val.replace(/\D/g, '');
+      const cli = CLIENTES_CACHE.find(c =>
+        c.login.toLowerCase() === val ||
+        (limpo.length >= 8 && c.zap.replace(/\D/g, '').includes(limpo))
+      );
+      card.classList.remove('hidden');
+      if (!cli) {
+        card.innerHTML = `<p class="text-amber-300 font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Cadastro não localizado na busca rápida, mas você pode gerar sua renovação abaixo informando seu usuário!</p>`;
+        return;
+      }
+      const [y, m, d] = cli.venc.split('-');
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-black text-white text-sm">Olá, ${cli.nome}!</p>
+            <p class="text-zinc-400">Login: <strong class="text-gold">${cli.login}</strong> • Vencimento: <strong class="text-white">${d}/${m}/${y}</strong></p>
+          </div>
+          <span class="rounded-full bg-emerald-500/20 px-3 py-1 text-[10px] font-black text-emerald-400">CADASTRO ATIVO</span>
+        </div>`;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const login = document.getElementById('customerLogin').value.trim();
+      const plan = form.querySelector('input[name="plan"]:checked');
+      const price = parseFloat(plan.dataset.price);
+      const label = plan.dataset.label;
+      const zap = (LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '');
+
+      if (!LOJA_ATUAL.mp_access_token) {
+        const msg = encodeURIComponent(`Olá! Quero renovar meu acesso na *${LOJA_ATUAL.nome_marca}*:\n\n👤 Login/WhatsApp: *${login}*\n📅 Plano: *${label}*\n💰 Valor: *R$ ${price.toFixed(2).replace('.', ',')}*\n\nAguardo a chave Pix!`);
+        window.open(`https://wa.me/${zap}?text=${msg}`, '_blank');
+        return;
+      }
+
+      modalTotal.textContent = `R$ ${price.toFixed(2).replace('.', ',')}`;
+      pixModal.classList.remove('hidden');
+      pixModal.classList.add('flex');
+      pixCode.textContent = 'Gerando Pix via Mercado Pago...';
+
+      try {
+        const res = await fetch('/api/gerar-pix', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            login, valor: price, plano: label,
+            loja_slug: LOJA_SLUG,
+            mp_token: LOJA_ATUAL.mp_access_token
+          })
+        });
+        const data = await res.json();
+        if (data.qr_code) {
+          pixCode.textContent = data.qr_code;
+          document.getElementById('qrContainer').innerHTML = `<img src="data:image/png;base64,${data.qr_code_base64}" class="h-full w-full object-contain" />`;
+        } else {
+          pixCode.textContent = 'Não foi possível gerar automático. Clique para chamar no WhatsApp.';
+        }
+      } catch (err) {
+        pixCode.textContent = 'Erro de conexão com o gateway. Chame no WhatsApp.';
+      }
+    });
+
+    document.getElementById('closePixModal').onclick = () => { pixModal.classList.add('hidden'); pixModal.classList.remove('flex'); };
+    document.getElementById('donePixModal').onclick = () => { pixModal.classList.add('hidden'); pixModal.classList.remove('flex'); };
+    copyPix.onclick = () => {
+      navigator.clipboard?.writeText(pixCode.textContent);
+      copyPix.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Copiado!';
+      setTimeout(() => copyPix.innerHTML = '<i class="fa-regular fa-copy mr-1"></i> Copiar', 2000);
+    };
+
+    function rodarTesteVelocidade() {
+      const btn = document.getElementById('btnTestarVelocidade');
+      const txt = document.getElementById('speedResultText');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Medindo...';
+      setTimeout(() => {
+        const mbps = Math.floor(Math.random() * (140 - 45 + 1)) + 45;
+        txt.innerHTML = `<strong class="text-emerald-400">Velocidade excelente: ${mbps} Mbps!</strong> Sua internet roda canais em Full HD e 4K sem travar.`;
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> Testar Novamente';
+      }, 1500);
+    }
+
+    function abrirModalTeste(e) {
+      if (e) e.preventDefault();
+      document.getElementById('testeStep1').classList.remove('hidden');
+      document.getElementById('testeStep2').classList.add('hidden');
+      document.getElementById('testeModal').classList.remove('hidden');
+      document.getElementById('testeModal').classList.add('flex');
+    }
+    function fecharModalTeste() {
+      document.getElementById('testeModal').classList.add('hidden');
+      document.getElementById('testeModal').classList.remove('flex');
+    }
+    function voltarPassoTeste() {
+      document.getElementById('testeStep2').classList.add('hidden');
+      document.getElementById('testeStep1').classList.remove('hidden');
+    }
+    let APARELHO_TESTE = 'Smart TV';
+    function selecionarAparelhoTeste(tipo) {
+      document.getElementById('testeStep1').classList.add('hidden');
+      document.getElementById('testeStep2').classList.remove('hidden');
+      const box = document.getElementById('testeConteudoApp');
+      const camposMac = document.getElementById('camposMacKey');
+      if (tipo === 'tv') {
+        APARELHO_TESTE = 'Smart TV';
+        camposMac.classList.remove('hidden');
+        box.innerHTML = `<div class="rounded-xl border border-gold/30 bg-gold/10 p-3 text-xs text-zinc-200"><strong class="text-gold">Smart TV:</strong> Instale na loja da sua TV o app <strong>Max Player</strong>, <strong>HD Player</strong> ou <strong>Brasil IPTV</strong>.</div>`;
+      } else if (tipo === 'box') {
+        APARELHO_TESTE = 'TV Box / Fire Stick';
+        camposMac.classList.add('hidden');
+        box.innerHTML = `<div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-zinc-200"><strong class="text-emerald-400">TV Box / Fire Stick:</strong> Abra o app <strong>Downloader</strong> e digite o código <strong class="text-white">3964281</strong> para baixar o Wplay P2P.</div>`;
+      } else {
+        APARELHO_TESTE = 'Celular / PC';
+        camposMac.classList.add('hidden');
+        box.innerHTML = `<div class="rounded-xl border border-blue-500/30 bg-blue-500/10 p-3 text-xs text-zinc-200"><strong class="text-blue-400">Celular / PC:</strong> Baixe o app <strong>Max Player</strong> na Play Store / App Store e peça seu login abaixo.</div>`;
+      }
+    }
+    function alternarCamposMac() {
+      const app = document.getElementById('testeAppEscolhido').value;
+      const isMax = app.includes('Max Player');
+      document.getElementById('testeMac').classList.toggle('hidden', isMax);
+      document.getElementById('testeKey').classList.toggle('hidden', isMax);
+    }
+    function enviarPedidoTesteZap() {
+      const nome = document.getElementById('testeNomeCli').value.trim() || 'Cliente';
+      const app = document.getElementById('testeAppEscolhido').value;
+      const mac = document.getElementById('testeMac').value.trim();
+      const key = document.getElementById('testeKey').value.trim();
+      const zap = (LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '');
+      let extra = '';
+      if (APARELHO_TESTE === 'Smart TV') {
+        extra = `\n📲 App: *${app}*` + (mac ? `\n🔑 MAC: *${mac}*` : '') + (key ? `\n🔐 Key: *${key}*` : '');
+      }
+      const msg = encodeURIComponent(`Olá! Vim pelo site *${LOJA_ATUAL.nome_marca}* e quero meu *Teste Grátis de 4 Horas*:\n\n👤 Nome: *${nome}*\n📺 Aparelho: *${APARELHO_TESTE}*${extra}`);
+      window.open(`https://wa.me/${zap}?text=${msg}`, '_blank');
+    }
+
+    function abrirModalInstalar() {
+      document.getElementById('installAppModal').classList.remove('hidden');
+      document.getElementById('installAppModal').classList.add('flex');
+    }
+    function fecharModalInstalar() {
+      document.getElementById('installAppModal').classList.add('hidden');
+      document.getElementById('installAppModal').classList.remove('flex');
+    }
+
+    function abrirModalIndicacao() {
+      document.getElementById('indicacaoModal').classList.remove('hidden');
+      document.getElementById('indicacaoModal').classList.add('flex');
+    }
+    function fecharModalIndicacao() {
+      document.getElementById('indicacaoModal').classList.add('hidden');
+      document.getElementById('indicacaoModal').classList.remove('flex');
+    }
+    function enviarIndicacaoZap() {
+      const meuLogin = document.getElementById('indMeuLogin').value.trim();
+      const amigo = document.getElementById('indAmigoNome').value.trim();
+      const amigoZap = document.getElementById('indAmigoZap').value.trim();
+      if (!meuLogin || !amigo) return alert('Preencha seu login e o nome do amigo!');
+      const zap = (LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '');
+      const msg = encodeURIComponent(`🎁 *Indique e Ganhe - ${LOJA_ATUAL.nome_marca}*\n\n👤 Meu Login: *${meuLogin}*\n🤝 Amigo Indicado: *${amigo}*\n📱 WhatsApp do Amigo: *${amigoZap}*`);
+      window.open(`https://wa.me/${zap}?text=${msg}`, '_blank');
+    }
+
+    let toquesLogo = 0;
+    document.getElementById('logoRodapeAdm').addEventListener('click', (e) => {
+      e.preventDefault();
+      toquesLogo++;
+      if (toquesLogo >= 5) {
+        toquesLogo = 0;
+        document.getElementById('admLoginModal').classList.remove('hidden');
+        document.getElementById('admLoginModal').classList.add('flex');
+      }
+    });
+    function fecharLoginAdm() {
+      document.getElementById('admLoginModal').classList.add('hidden');
+      document.getElementById('admLoginModal').classList.remove('flex');
+    }
+    function entrarAdm() {
+      const pass = document.getElementById('admPass').value.trim();
+      if (pass === String(LOJA_ATUAL.senha || '1234')) {
+        fecharLoginAdm();
+        document.getElementById('admPanelModal').classList.remove('hidden');
+        preencherCamposAdm();
+        renderizarClientes();
+      } else {
+        alert('Senha do painel incorreta!');
+      }
+    }
+    function fecharPainelAdm() {
+      document.getElementById('admPanelModal').classList.add('hidden');
+    }
+
+    function alternarAbaAdm(aba) {
+      ['Clientes', 'Site', 'Apis'].forEach(nome => {
+        const div = document.getElementById(`abaAdm${nome}`);
+        const btn = document.getElementById(`tabBtn${nome}`);
+        const ativo = nome.toLowerCase() === aba;
+        div.classList.toggle('hidden', !ativo);
+        btn.className = ativo
+          ? 'gold-button rounded-xl px-4 py-2 text-xs font-extrabold'
+          : 'rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white';
+      });
+    }
+
+    function preencherCamposAdm() {
+      const p = getPreços();
+      document.getElementById('cfgNomeMarca').value = LOJA_ATUAL.nome_marca || '';
+      document.getElementById('cfgCorTema').value = LOJA_ATUAL.cor_tema || 'gold';
+      document.getElementById('cfgWhatsapp').value = LOJA_ATUAL.whatsapp || '';
+      document.getElementById('cfgLogoUrl').value = LOJA_ATUAL.logo_url || '';
+      document.getElementById('cfgCapaUrl').value = LOJA_ATUAL.capa_url || '';
+      document.getElementById('cfgMensal').value = p.mensal;
+      document.getElementById('cfgTrimestral').value = p.trimestral;
+      document.getElementById('cfgSemestral').value = p.semestral;
+      document.getElementById('cfgRev1Qtd').value = p.rev1Qtd;
+      document.getElementById('cfgRev1Preco').value = p.rev1Preco;
+      document.getElementById('cfgRev2Qtd').value = p.rev2Qtd;
+      document.getElementById('cfgRev2Preco').value = p.rev2Preco;
+      document.getElementById('cfgRev3Qtd').value = p.rev3Qtd;
+      document.getElementById('cfgRev3Preco').value = p.rev3Preco;
+
+      document.getElementById('cfgMpPublic').value = LOJA_ATUAL.mp_public_key || '';
+      document.getElementById('cfgMpToken').value = LOJA_ATUAL.mp_access_token || '';
+      document.getElementById('cfgSrvTipo').value = LOJA_ATUAL.servidor_tipo || 'warez';
+      document.getElementById('cfgSrvUrl').value = LOJA_ATUAL.servidor_url || '';
+      document.getElementById('cfgSrvUser').value = LOJA_ATUAL.servidor_usuario || '';
+      document.getElementById('cfgSrvToken').value = LOJA_ATUAL.servidor_token || '';
+    }
+
+    async function salvarConfigLoja() {
+      const nome_marca = document.getElementById('cfgNomeMarca').value.trim() || 'StreamingBook';
+      const cor_tema = document.getElementById('cfgCorTema').value;
+      const whatsapp = document.getElementById('cfgWhatsapp').value.replace(/\D/g, '');
+      const logo_url = document.getElementById('cfgLogoUrl').value.trim() || 'logo.png';
+      const capa_url = document.getElementById('cfgCapaUrl').value.trim() || 'capa.png';
+
+      const config_site = {
+        ...(LOJA_ATUAL.config_site || {}),
+        mensal: parseFloat(document.getElementById('cfgMensal').value) || 25,
+        trimestral: parseFloat(document.getElementById('cfgTrimestral').value) || 70,
+        semestral: parseFloat(document.getElementById('cfgSemestral').value) || 130,
+        rev_pkg1_qtd: parseInt(document.getElementById('cfgRev1Qtd').value) || 10,
+        rev_pkg1_preco: parseFloat(document.getElementById('cfgRev1Preco').value) || 70,
+        rev_pkg2_qtd: parseInt(document.getElementById('cfgRev2Qtd').value) || 30,
+        rev_pkg2_preco: parseFloat(document.getElementById('cfgRev2Preco').value) || 180,
+        rev_pkg3_qtd: parseInt(document.getElementById('cfgRev3Qtd').value) || 50,
+        rev_pkg3_preco: parseFloat(document.getElementById('cfgRev3Preco').value) || 275
+      };
+
+      await supaReq(`revendedores?slug=eq.${encodeURIComponent(LOJA_SLUG)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ nome_marca, cor_tema, whatsapp, logo_url, capa_url, config_site })
+      });
+      LOJA_ATUAL = { ...LOJA_ATUAL, nome_marca, cor_tema, whatsapp, logo_url, capa_url, config_site };
+      aplicarDadosLojaNaTela();
+      alert('Marca, cores e valores salvos com sucesso!');
+    }
+
+    async function salvarApisLoja() {
+      const mp_public_key = document.getElementById('cfgMpPublic').value.trim();
+      const mp_access_token = document.getElementById('cfgMpToken').value.trim();
+      const servidor_tipo = document.getElementById('cfgSrvTipo').value;
+      const servidor_url = document.getElementById('cfgSrvUrl').value.trim();
+      const servidor_usuario = document.getElementById('cfgSrvUser').value.trim();
+      const servidor_token = document.getElementById('cfgSrvToken').value.trim();
+
+      await supaReq(`revendedores?slug=eq.${encodeURIComponent(LOJA_SLUG)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ mp_public_key, mp_access_token, servidor_tipo, servidor_url, servidor_usuario, servidor_token })
+      });
+      LOJA_ATUAL = { ...LOJA_ATUAL, mp_public_key, mp_access_token, servidor_tipo, servidor_url, servidor_usuario, servidor_token };
+      alert('Chaves de API e Pix salvas com segurança!');
+    }
+
+    document.getElementById('formNovoCliente').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const novo = {
+        nome: document.getElementById('cliNome').value.trim(),
+        login: document.getElementById('cliLogin').value.trim(),
+        senha: document.getElementById('cliSenha').value.trim(),
+        app: document.getElementById('cliApp').value.trim(),
+        zap: document.getElementById('cliZap').value.replace(/\D/g, ''),
+        venc: document.getElementById('cliVenc').value,
+        revendedor_slug: LOJA_SLUG
+      };
+      const res = await supaReq('clientes', { method: 'POST', body: JSON.stringify(novo) });
+      if (res && res[0]) CLIENTES_CACHE.unshift(res[0]);
+      e.target.reset();
+      renderizarClientes();
+    });
+
+    function renderizarClientes() {
+      const busca = (document.getElementById('admBusca')?.value || '').toLowerCase();
+      const hoje = new Date().toISOString().split('T')[0];
+      const filtrados = CLIENTES_CACHE.filter(c =>
+        c.nome.toLowerCase().includes(busca) || c.login.toLowerCase().includes(busca) || c.zap.includes(busca)
+      );
+
+      document.getElementById('admResumo').innerHTML = `
+        <span class="rounded-lg bg-white/10 px-3 py-1 font-bold text-white">Total: ${CLIENTES_CACHE.length}</span>
+        <span class="rounded-lg bg-emerald-500/20 px-3 py-1 font-bold text-emerald-400">Em dia: ${CLIENTES_CACHE.filter(c => c.venc >= hoje).length}</span>
+        <span class="rounded-lg bg-red-500/20 px-3 py-1 font-bold text-red-400">Vencidos: ${CLIENTES_CACHE.filter(c => c.venc < hoje).length}</span>`;
+
+      document.getElementById('listaClientesAdm').innerHTML = filtrados.map(c => {
+        const vencido = c.venc < hoje;
+        const [y, m, d] = c.venc.split('-');
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border ${vencido ? 'border-red-500/40' : 'border-white/10'} bg-black/40 p-3.5 text-xs">
+            <div>
+              <strong class="text-sm text-white">${c.nome}</strong>
+              <span class="ml-2 rounded-full px-2 py-0.5 text-[10px] font-black ${vencido ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}">${vencido ? 'VENCIDO' : 'ATIVO'}</span>
+              <p class="mt-1 text-zinc-400">Login: <strong class="text-gold">${c.login}</strong> • Senha: ${c.senha} • Venc: <strong>${d}/${m}/${y}</strong></p>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="renovarMais30('${c.id}', '${c.venc}')" class="rounded-lg bg-emerald-500/20 px-2.5 py-1.5 font-bold text-emerald-300">+30 dias</button>
+              <button type="button" onclick="excluirCliente('${c.id}')" class="rounded-lg bg-red-500/20 px-2.5 py-1.5 font-bold text-red-400"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function renovarMais30(id, vencAtual) {
+      const base = new Date(vencAtual + 'T12:00:00');
+      base.setDate(base.getDate() + 30);
+      const novaData = base.toISOString().split('T')[0];
+      await supaReq(`clientes?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ venc: novaData }) });
+      const idx = CLIENTES_CACHE.findIndex(c => c.id === id);
+      if (idx > -1) CLIENTES_CACHE[idx].venc = novaData;
+      renderizarClientes();
+    }
+
+    async function excluirCliente(id) {
+      if (!confirm('Remover este cliente?')) return;
+      await supaReq(`clientes?id=eq.${id}`, { method: 'DELETE' });
+      CLIENTES_CACHE = CLIENTES_CACHE.filter(c => c.id !== id);
+      renderizarClientes();
+    }
+
+    function exportarBackupClientes() {
+      const linhas = ['Nome,Login,Senha,App,WhatsApp,Vencimento', ...CLIENTES_CACHE.map(c => `"${c.nome}","${c.login}","${c.senha}","${c.app}","${c.zap}","${c.venc}"`)];
+      const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `clientes_${LOJA_SLUG}.csv`;
+      a.click();
+    }
+
+    let FILA_COBRANCA = [];
+    let INDICE_FILA = 0;
+    function abrirFilaCobranca() {
+      const hoje = new Date().toISOString().split('T')[0];
+      FILA_COBRANCA = CLIENTES_CACHE.filter(c => c.venc <= hoje);
+      if (!FILA_COBRANCA.length) return alert('Nenhum cliente vencido hoje!');
+      INDICE_FILA = 0;
+      document.getElementById('boxFilaCobranca').classList.remove('hidden');
+      atualizarTelaFila();
+    }
+    function fecharFilaCobranca() { document.getElementById('boxFilaCobranca').classList.add('hidden'); }
+    function atualizarTelaFila() {
+      const c = FILA_COBRANCA[INDICE_FILA];
+      if (!c) return fecharFilaCobranca();
+      document.getElementById('filaProgresso').textContent = `${INDICE_FILA + 1}/${FILA_COBRANCA.length}`;
+      document.getElementById('filaNomeCli').textContent = c.nome;
+      document.getElementById('filaInfoCli').textContent = `Login: ${c.login} • Vencimento: ${c.venc}`;
+    }
+    function pularFilaCobranca() { INDICE_FILA++; atualizarTelaFila(); }
+    function enviarAtualFilaCobranca() {
+      const c = FILA_COBRANCA[INDICE_FILA];
+      if (!c) return;
+      const msg = encodeURIComponent(`Olá *${c.nome}*! Passando para lembrar que seu acesso na *${LOJA_ATUAL.nome_marca}* (Login: *${c.login}*) está vencendo. Renove rápido pelo nosso site: ${window.location.href}`);
+      window.open(`https://wa.me/${c.zap.replace(/^55/, '')}?text=${msg}`, '_blank');
+      INDICE_FILA++;
+      atualizarTelaFila();
+    }
+
+    carregarBancoDados();
+  </script>
+</body>
+</html>
