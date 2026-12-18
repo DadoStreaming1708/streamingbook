@@ -1085,10 +1085,12 @@
         <div class="rounded-2xl border border-white/10 bg-black/30 p-4">
           <h3 class="mb-1 text-xs font-black uppercase tracking-wider text-gold">2. API do Seu Servidor / Painel IPTV</h3>
           <p class="mb-3 text-[11px] text-zinc-400">Configure os dados do seu painel para automação de renovação e recarga de créditos.</p>
-          <div class="grid gap-3 sm:grid-cols-2">
-            <div>
+                      <div>
               <label class="mb-1 block text-xs text-gray-400">Sistema do Painel</label>
-              <select id="cfgSrvTipo" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+              <select id="cfgSrvTipo" onchange="alternarCamposServidor()" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+                <option value="blackbr">Blackbr (Apenas Chave API)</option>
+                <option value="nuvix">Nuvix (Apenas Chave API)</option>
+                <option value="unitv">UniTV (Chave API / Código Recarga)</option>
                 <option value="warez">Warez / Painel Padrão</option>
                 <option value="xui">XUI One / Xtream UI</option>
                 <option value="koffice">Koffice</option>
@@ -1096,18 +1098,19 @@
                 <option value="webhook">Webhook / Bot Próprio</option>
               </select>
             </div>
-            <div>
+            <div id="boxSrvUrl">
               <label class="mb-1 block text-xs text-gray-400">URL do Painel / Endpoint API</label>
               <input type="text" id="cfgSrvUrl" placeholder="https://seuservidor.com" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
             </div>
-            <div>
+            <div id="boxSrvUser">
               <label class="mb-1 block text-xs text-gray-400">Usuário Master / Revenda</label>
-              <input type="text" id="cfgSrvUser" placeholder="Seu usuário do painel" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+              <input type="text" id="cfgSrvUser" placeholder="Seu usuário no painel" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
             </div>
-            <div>
-              <label class="mb-1 block text-xs text-gray-400">Senha ou Token API do Servidor</label>
-              <input type="password" id="cfgSrvToken" placeholder="Senha ou Token" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            <div id="boxSrvToken" class="sm:col-span-2">
+              <label id="lblSrvToken" class="mb-1 block text-xs text-gray-400">Chave API do Servidor</label>
+              <input type="password" id="cfgSrvToken" placeholder="Cole sua Chave API ou Senha aqui" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
             </div>
+
           </div>
         </div>
 
@@ -1597,9 +1600,9 @@
       document.getElementById('cfgSrvTipo').value = LOJA_ATUAL.servidor_tipo || 'warez';
       document.getElementById('cfgSrvUrl').value = LOJA_ATUAL.servidor_url || '';
       document.getElementById('cfgSrvUser').value = LOJA_ATUAL.servidor_usuario || '';
-      document.getElementById('cfgSrvToken').value = LOJA_ATUAL.servidor_token || '';
+            document.getElementById('cfgSrvToken').value = LOJA_ATUAL.servidor_token || '';
+      alternarCamposServidor();
     }
-
     async function salvarConfigLoja() {
       const nome_marca = document.getElementById('cfgNomeMarca').value.trim() || 'StreamingBook';
       const cor_tema = document.getElementById('cfgCorTema').value;
@@ -1744,6 +1747,13 @@
       window.open(`https://wa.me/${c.zap.replace(/^55/, '')}?text=${msg}`, '_blank');
       INDICE_FILA++;
       atualizarTelaFila();
+    }
+    function alternarCamposServidor() {
+      const tipo = document.getElementById('cfgSrvTipo').value;
+      const soApi = (tipo === 'blackbr' || tipo === 'nuvix' || tipo === 'unitv');
+      document.getElementById('boxSrvUrl').classList.toggle('hidden', soApi);
+      document.getElementById('boxSrvUser').classList.toggle('hidden', soApi);
+      document.getElementById('lblSrvToken').textContent = soApi ? `Chave API (${tipo.toUpperCase()})` : 'Senha ou Token API do Servidor';
     }
 
     carregarBancoDados();
