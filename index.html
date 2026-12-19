@@ -119,17 +119,18 @@
         <a class="transition hover:text-white" href="#inicio">Início</a>
         <a class="transition hover:text-white" href="#renovacao">Renovar Acesso</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <a href="#renovacao" class="hidden rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-gold/50 hover:text-gold sm:inline-flex">Renovar Acesso</a>
-                <button type="button" onclick="abrirLandingRevenda()" class="rounded-xl border border-gold/40 bg-gold/10 px-3.5 py-2.5 text-xs font-extrabold text-gold transition hover:bg-gold/20">
-          <i class="fa-solid fa-store mr-1"></i> Criar meu site
-        </button>
+              <div class="flex items-center gap-2">
+          <button type="button" onclick="abrirConsultaCliente()" class="rounded-xl border border-white/15 bg-white/5 px-3 py-2.5 text-xs font-bold text-zinc-200 hover:border-gold/50 hover:text-gold">
+            <i class="fa-solid fa-user-check mr-1 text-gold"></i> Consultar Acesso
+          </button>
+          <button type="button" onclick="abrirLandingRevenda()" class="rounded-xl border border-gold/40 bg-gold/10 px-3 py-2.5 text-xs font-extrabold text-gold transition hover:bg-gold/20">
+            <i class="fa-solid fa-store mr-1"></i> Criar meu site
+          </button>
+          <a href="#teste" onclick="abrirModalTeste(event)" class="gold-button inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-extrabold">
+            <i class="fa-brands fa-whatsapp text-sm"></i> Teste Grátis
+          </a>
+        </div>
 
-        <a href="#teste" onclick="abrirModalTeste(event)"
-           class="gold-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:px-5">
-          <i class="fa-brands fa-whatsapp text-sm"></i> Teste Grátis
-        </a>
-      </div>
     </div>
   </header>
 
@@ -904,6 +905,10 @@
           <button type="button" onclick="alternarAbaAdm('apis')" id="tabBtnApis" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white">
             <i class="fa-solid fa-plug mr-1"></i> API & Pix
           </button>
+                    <button type="button" onclick="alternarAbaAdm('banner')" id="tabBtnBanner" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white">
+            <i class="fa-solid fa-wand-magic-sparkles mr-1 text-gold"></i> Gerador Banner
+          </button>
+
                     <button type="button" onclick="alternarAbaAdm('saas')" id="tabBtnSaas" class="hidden rounded-xl border border-amber-400/40 bg-amber-400/15 px-4 py-2 text-xs font-black text-amber-300">
             <i class="fa-solid fa-crown mr-1"></i> Lojas SaaS
           </button>
@@ -1204,59 +1209,157 @@
           <i class="fa-solid fa-key mr-1"></i> Salvar Chaves de API e Pix
         </button>
       </div>
+            <!-- ABA 5: GERADOR DE BANNERS PARA STATUS -->
+        <div id="abaAdmBanner" class="mt-5 hidden space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-black/30 p-4 space-y-3">
+            <h3 class="text-xs font-black uppercase tracking-wider text-gold">Criador de Banner para WhatsApp Status</h3>
+            <p class="text-[11px] text-zinc-400">Escolha a foto de um filme, série ou jogo do dia e o sistema carimba sua logo e seu WhatsApp automaticamente.</p>
+            <div class="grid gap-2.5 sm:grid-cols-2">
+              <div>
+                <label class="mb-1 block text-xs text-gray-400">1. Foto de Fundo (Galeria)</label>
+                <input type="file" id="bnrFotoInput" accept="image/*" onchange="desenharBannerStatus()" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+              </div>
+              <div>
+                <label class="mb-1 block text-xs text-gray-400">2. Título / Destaque (Ex: HOJE ÀS 21H30)</label>
+                <input type="text" id="bnrTituloInput" oninput="desenharBannerStatus()" placeholder="Ex: ESTREIA EXCLUSIVA • ASSISTA AGORA" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+              </div>
+            </div>
+            <div class="flex flex-col items-center pt-2">
+              <canvas id="canvasBannerStatus" width="720" height="1080" class="w-full max-w-[260px] rounded-2xl border border-gold/40 bg-zinc-900 shadow-xl"></canvas>
+              <button type="button" onclick="baixarBannerStatus()" class="gold-button mt-3 rounded-xl px-5 py-3 text-xs font-black uppercase">
+                <i class="fa-solid fa-download mr-1"></i> Baixar Banner Pronto
+              </button>
+            </div>
+          </div>
+        </div>
+
     </div>
   </div>
       
 
-  <!-- MODAL 1: APRESENTAÇÃO PARA REVENDEDORES -->
-  <div id="landingRevendaModal" class="modal-backdrop fixed inset-0 z-50 hidden overflow-y-auto p-3 sm:p-6">
-    <div class="mx-auto my-4 w-full max-w-3xl rounded-3xl border border-gold/40 bg-[#0d1017] p-6 shadow-2xl sm:p-8">
-      <div class="flex items-center justify-between border-b border-white/10 pb-4">
-        <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-gold">
-          ✦ Plataforma Exclusiva Para Revendedores
+    <!-- MODAL 1: APRESENTAÇÃO ESTILO GERENCIA CLIENTES (R$ 29,99 + BARRA FIXA) -->
+  <div id="landingRevendaModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#070b14] text-white pb-24">
+    <div class="sticky top-0 z-20 flex items-center justify-between border-b border-white/10 bg-[#070b14]/95 px-4 py-3.5 backdrop-blur">
+      <div class="flex items-center gap-2 font-black text-base">
+        <span class="grid h-8 w-8 place-items-center rounded-xl bg-sky-500/20 text-sky-400"><i class="fa-solid fa-tv"></i></span>
+        <span>Streaming<span class="text-sky-400">Book</span></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="abrirFormCadastroRevenda()" class="rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-black text-white shadow-lg shadow-sky-500/25">Testar grátis</button>
+        <button type="button" onclick="fecharLandingRevenda()" class="grid h-9 w-9 place-items-center rounded-xl bg-white/10 text-zinc-300"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-2xl px-4 pt-6 space-y-6">
+      <div class="text-center">
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-400/30 bg-sky-500/10 px-3.5 py-1 text-[11px] font-bold text-sky-300">
+          <i class="fa-solid fa-bolt"></i> 5 Dias Grátis • Sem Cartão de Crédito
         </span>
-        <button type="button" onclick="fecharLandingRevenda()" class="grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-
-      <div class="mt-6 text-center">
-        <h2 class="text-2xl font-black leading-tight text-white sm:text-4xl">
-          Tenha seu site profissional com <span class="gold-text">Pix automático e sua marca!</span>
-        </h2>
-        <p class="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
-          Receba renovações direto na sua conta Mercado Pago, gerencie vencimentos com 1 clique no WhatsApp e personalize logo, capa e cores sem precisar saber programar.
+        <h1 class="mt-3 text-2xl font-black leading-tight sm:text-4xl">
+          Tenha seu site profissional com <span class="text-sky-400">Pix automático e sua marca!</span>
+        </h1>
+        <p class="mt-2.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">
+          Pare de perder vendas enviando links feios. Tenha uma vitrine completa com seus planos, apps do seu servidor e painel completo de clientes.
         </p>
-
-        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <button type="button" onclick="abrirFormCadastroRevenda()" class="gold-button rounded-xl px-7 py-4 text-xs font-black uppercase tracking-wider">
-            🚀 Criar Meu Site (5 Dias Grátis)
-          </button>
-          <button type="button" onclick="abrirModalAssinaturaRevenda()" class="rounded-xl border border-white/15 bg-white/5 px-6 py-4 text-xs font-bold text-white hover:border-gold/50">
-            💳 Ativar Plano Mensal (R$ 39,99/mês)
-          </button>
-        </div>
-        <p class="mt-3 text-[11px] text-zinc-400">✅ Sem cartão para testar • ✅ Plano completo por <strong class="text-gold">R$ 39,99/mês</strong></p>
       </div>
 
-      <div class="mt-8 grid gap-3 sm:grid-cols-2">
-        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
-          <h4 class="text-xs font-black text-gold">🎨 Personalização Total</h4>
-          <p class="mt-1 text-xs text-zinc-400">Coloque o nome da sua TV, sua logo, banner e escolha entre 6 temas de cores no seu painel ADM.</p>
+      <!-- PROVA SOCIAL EM 4 BLOCOS -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="rounded-2xl border border-white/10 bg-[#0d1424] p-4 text-center">
+          <strong class="block text-xl font-black text-white">+890</strong>
+          <span class="text-[11px] text-zinc-400">revendedores cadastrados</span>
         </div>
-        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
-          <h4 class="text-xs font-black text-gold">⚡ Pix Direto na Sua Conta</h4>
-          <p class="mt-1 text-xs text-zinc-400">Conecte seu token do Mercado Pago e receba o dinheiro das renovações direto na sua conta, sem intermediários.</p>
+        <div class="rounded-2xl border border-white/10 bg-[#0d1424] p-4 text-center">
+          <strong class="block text-xl font-black text-white">+34 mil</strong>
+          <span class="text-[11px] text-zinc-400">clientes gerenciados</span>
         </div>
-        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
-          <h4 class="text-xs font-black text-gold">📲 Cobrança em 1 Clique no Zap</h4>
-          <p class="mt-1 text-xs text-zinc-400">O painel separa quem está vencendo e abre o WhatsApp com a mensagem pronta e o link do seu site.</p>
+        <div class="rounded-2xl border border-white/10 bg-[#0d1424] p-4 text-center">
+          <strong class="block text-xl font-black text-emerald-400">+R$ 197 mil</strong>
+          <span class="text-[11px] text-zinc-400">recebidos via PIX</span>
         </div>
-        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
-          <h4 class="text-xs font-black text-gold">🔗 Link Exclusivo 24h</h4>
-          <p class="mt-1 text-xs text-zinc-400">Seu cliente consulta o vencimento, faz teste de velocidade e pede teste grátis direto pelo seu link.</p>
+        <div class="rounded-2xl border border-white/10 bg-[#0d1424] p-4 text-center">
+          <strong class="block text-xl font-black text-sky-400">+2.500</strong>
+          <span class="text-[11px] text-zinc-400">lojas ativadas</span>
+        </div>
+      </div>
+
+      <!-- POR QUE TROCAR -->
+      <div class="text-center pt-2">
+        <span class="text-[10px] font-black uppercase tracking-[.25em] text-sky-400">— POR QUE TROCAR —</span>
+        <h2 class="mt-1.5 text-xl font-black sm:text-2xl">Pare de cobrar cliente um por um</h2>
+        <p class="mt-1 text-xs text-zinc-400">Planilha, caderno e lembrete no celular custam horas por semana e clientes que esquecem de pagar.</p>
+      </div>
+
+      <!-- DO JEITO ANTIGO -->
+      <div class="rounded-2xl border border-red-500/25 bg-[#0d1424] p-5">
+        <h3 class="text-sm font-black text-white mb-3">Do jeito antigo</h3>
+        <ul class="space-y-2.5 text-xs text-zinc-300">
+          <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span> Conferir vencimento de cada cliente na planilha</li>
+          <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span> Mandar mensagem de cobrança na mão, todo dia</li>
+          <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span> Esperar o comprovante e conferir no banco</li>
+          <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span> Vender sem site profissional e perder credibilidade</li>
+        </ul>
+      </div>
+
+      <!-- COM O STREAMINGBOOK -->
+      <div class="rounded-2xl border border-emerald-500/35 bg-gradient-to-b from-emerald-500/10 to-[#0d1424] p-5">
+        <h3 class="text-sm font-black text-white mb-3">Com o StreamingBook</h3>
+        <ul class="space-y-2.5 text-xs text-zinc-200">
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Site completo com sua Logo, Capa, Cores e Apps do seu servidor</li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Cobrança via WhatsApp em 1 clique com mensagem pronta</li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Portal para seu cliente consultar vencimento e login sozinho</li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Criador de banners de filmes e jogos com a sua marca</li>
+          <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span> Clientes ilimitados sem taxa por venda</li>
+        </ul>
+      </div>
+
+      <!-- PLANO ÚNICO R$ 29,99 -->
+      <div class="rounded-3xl border-2 border-sky-500/50 bg-[#0d1424] p-6 text-center shadow-2xl">
+        <span class="rounded-full bg-sky-500/20 px-3 py-1 text-[10px] font-black uppercase text-sky-300">Um plano. Tudo incluso.</span>
+        <div class="mt-3 flex items-baseline justify-center gap-1">
+          <span class="text-sm font-bold text-zinc-400">R$</span>
+          <strong class="text-4xl font-black text-white">29,99</strong>
+          <span class="text-xs text-zinc-400">/mês</span>
+        </div>
+        <p class="mt-1 text-xs text-emerald-400 font-bold">Teste grátis por 5 dias antes de pagar nada!</p>
+        <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+          <button type="button" onclick="abrirFormCadastroRevenda()" class="w-full rounded-xl bg-sky-500 py-3.5 text-xs font-black uppercase text-white shadow-lg shadow-sky-500/30">
+            Começar 5 Dias Grátis Agora
+          </button>
+          <button type="button" onclick="abrirModalAssinaturaRevenda()" class="w-full rounded-xl border border-white/15 bg-white/5 py-3.5 text-xs font-bold text-zinc-300">
+            Já testei • Pagar R$ 29,99
+          </button>
         </div>
       </div>
     </div>
+
+    <!-- BARRA FIXA INFERIOR (TESTAR GRÁTIS + WHATSAPP) -->
+    <div class="fixed bottom-0 left-0 right-0 z-30 flex items-center gap-2.5 border-t border-white/10 bg-[#070b14]/95 px-4 py-3 backdrop-blur">
+      <button type="button" onclick="abrirFormCadastroRevenda()" class="flex-1 rounded-xl bg-sky-500 py-3.5 text-sm font-black text-white shadow-lg shadow-sky-500/30">
+        Testar grátis 5 dias
+      </button>
+      <a href="https://wa.me" target="_blank" class="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500 text-xl text-white shadow-lg shadow-emerald-500/30">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
   </div>
+
+  <!-- MODAL PORTAL DE CONSULTA DO CLIENTE -->
+  <div id="consultaClienteModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold/40 bg-[#121216] p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-base font-black text-white"><i class="fa-solid fa-user-check mr-1.5 text-gold"></i> Consultar Meu Acesso</h3>
+        <button type="button" onclick="fecharConsultaCliente()" class="grid h-8 w-8 place-items-center rounded-lg bg-white/5 text-zinc-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p class="mt-2 text-xs text-zinc-400">Digite seu WhatsApp (com DDD) ou seu usuário de login para ver seu vencimento e dados:</p>
+      <div class="mt-3 flex gap-2">
+        <input type="text" id="inputBuscaClientePortal" placeholder="Ex: 82999999999 ou seu usuario" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-2.5 text-xs text-white">
+        <button type="button" onclick="executarConsultaCliente()" class="gold-button shrink-0 rounded-xl px-4 py-2.5 text-xs font-black">Buscar</button>
+      </div>
+      <div id="resultadoConsultaCliente" class="mt-4"></div>
+    </div>
+  </div>
+
 
   <!-- MODAL 2: FORMULÁRIO DE CADASTRO (5 DIAS GRÁTIS) -->
   <div id="cadastroRevendaModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
@@ -2294,7 +2397,133 @@
       }
     }
 
+        // --- PORTAL DE CONSULTA + GERADOR DE BANNER + RESUMO FINANCEIRO ---
+    function abrirConsultaCliente() {
+      document.getElementById('resultadoConsultaCliente').innerHTML = '';
+      document.getElementById('consultaClienteModal').classList.remove('hidden');
+      document.getElementById('consultaClienteModal').classList.add('flex');
+    }
+    function fecharConsultaCliente() {
+      document.getElementById('consultaClienteModal').classList.add('hidden');
+      document.getElementById('consultaClienteModal').classList.remove('flex');
+    }
+    async function executarConsultaCliente() {
+      const termo = document.getElementById('inputBuscaClientePortal').value.trim().toLowerCase();
+      const box = document.getElementById('resultadoConsultaCliente');
+      if (!termo) return;
+      box.innerHTML = '<p class="text-xs text-zinc-400">Consultando...</p>';
+      const lista = await supaReq(`clientes?loja_slug=eq.${encodeURIComponent(LOJA_SLUG)}`);
+      const limpo = termo.replace(/\D/g, '');
+      const achado = (lista || []).find(c =>
+        (limpo.length >= 8 && (c.whatsapp || '').includes(limpo)) ||
+        (c.usuario || '').toLowerCase() === termo
+      );
+      if (!achado) {
+        box.innerHTML = '<p class="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-300">Nenhum cadastro encontrado com esse WhatsApp ou usuário.</p>';
+        return;
+      }
+      const hoje = new Date().toISOString().split('T')[0];
+      const vencido = (achado.vencimento || '') < hoje;
+      const zapLoja = (LOJA_ATUAL.whatsapp || '5582987075016').replace(/\D/g, '');
+      const msgRenovar = encodeURIComponent(`Olá! Quero renovar meu acesso:\n👤 Nome: ${achado.nome}\n🔑 Usuário: ${achado.usuario}\n📅 Vencimento: ${achado.vencimento}`);
+      box.innerHTML = `
+        <div class="rounded-2xl border ${vencido ? 'border-red-500/40' : 'border-emerald-500/40'} bg-black/50 p-4 text-xs space-y-2">
+          <div class="flex items-center justify-between">
+            <strong class="text-sm text-white">${achado.nome}</strong>
+            <span class="rounded-full px-2.5 py-0.5 text-[10px] font-black ${vencido ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}">${vencido ? 'VENCIDO' : 'ATIVO'}</span>
+          </div>
+          <p class="text-zinc-300">🔑 Usuário: <strong>${achado.usuario || '-'}</strong> • Senha: <strong>${achado.senha || '-'}</strong></p>
+          <p class="text-zinc-300">📱 App: <strong>${achado.app || '-'}</strong> • Vencimento: <strong class="text-gold">${achado.vencimento}</strong></p>
+          <a href="https://wa.me{zapLoja}?text=${msgRenovar}" target="_blank" class="gold-button mt-2 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-black uppercase">
+            <i class="fa-brands fa-whatsapp"></i> Renovar Agora pelo WhatsApp
+          </a>
+        </div>`;
+    }
+
+    const _origAltBanner = alternarAbaAdm;
+    alternarAbaAdm = function(aba) {
+      _origAltBanner(aba);
+      const divBnr = document.getElementById('abaAdmBanner');
+      const btnBnr = document.getElementById('tabBtnBanner');
+      if (divBnr && btnBnr) {
+        const ativo = aba === 'banner';
+        divBnr.classList.toggle('hidden', !ativo);
+        btnBnr.className = ativo
+          ? 'gold-button rounded-xl px-4 py-2 text-xs font-extrabold'
+          : 'rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white';
+        if (ativo) desenharBannerStatus();
+      }
+    };
+
+    function desenharBannerStatus() {
+      const canvas = document.getElementById('canvasBannerStatus');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const titulo = document.getElementById('bnrTituloInput')?.value.trim() || 'ASSISTA AGORA EM 4K';
+      const marca = LOJA_ATUAL.nome_marca || 'StreamingBook';
+      const zap = LOJA_ATUAL.whatsapp || '';
+
+      const pintarRodape = () => {
+        const grad = ctx.createLinearGradient(0, 680, 0, 1080);
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(1, 'rgba(0,0,0,0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 680, 720, 400);
+
+        ctx.fillStyle = '#f59e0b';
+        ctx.font = '900 34px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(titulo.toUpperCase(), 360, 890);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 38px sans-serif';
+        ctx.fillText(marca, 360, 955);
+
+        if (zap) {
+          ctx.fillStyle = '#34d399';
+          ctx.font = '700 28px sans-serif';
+          ctx.fillText('WhatsApp: ' + zap, 360, 1010);
+        }
+      };
+
+      const file = document.getElementById('bnrFotoInput')?.files?.[0];
+      if (file) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, 720, 1080);
+          pintarRodape();
+        };
+        img.src = URL.createObjectURL(file);
+      } else {
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, 720, 1080);
+        pintarRodape();
+      }
+    }
+
+    function baixarBannerStatus() {
+      const canvas = document.getElementById('canvasBannerStatus');
+      const link = document.createElement('a');
+      link.download = 'banner-status.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    const _origRenderCli = renderizarClientes;
+    renderizarClientes = function() {
+      _origRenderCli();
+      const resumo = document.getElementById('admResumo');
+      if (resumo && Array.isArray(CLIENTES_LOJA)) {
+        const hoje = new Date().toISOString().split('T')[0];
+        const ativos = CLIENTES_LOJA.filter(c => (c.vencimento || '') >= hoje).length;
+        const valMensal = parseFloat(String(LOJA_ATUAL.config_site?.preco_mensal || '35').replace(',', '.')) || 35;
+        const totalReceber = (ativos * valMensal).toFixed(2).replace('.', ',');
+        resumo.innerHTML += `<span class="rounded-lg bg-emerald-500/15 px-2.5 py-1 font-black text-emerald-300">Receita Ativa: R$ ${totalReceber}</span>`;
+      }
+    };
+
     carregarBancoDados();
+
 
 </script>
 </body>
