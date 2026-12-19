@@ -121,6 +121,10 @@
       </nav>
       <div class="flex items-center gap-2.5">
         <a href="#renovacao" class="hidden rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs font-bold text-zinc-200 transition hover:border-gold/50 hover:text-gold sm:inline-flex">Renovar Acesso</a>
+                <button type="button" onclick="abrirLandingRevenda()" class="rounded-xl border border-gold/40 bg-gold/10 px-3.5 py-2.5 text-xs font-extrabold text-gold transition hover:bg-gold/20">
+          <i class="fa-solid fa-store mr-1"></i> Criar meu site
+        </button>
+
         <a href="#teste" onclick="abrirModalTeste(event)"
            class="gold-button inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-extrabold sm:px-5">
           <i class="fa-brands fa-whatsapp text-sm"></i> Teste Grátis
@@ -930,6 +934,10 @@
           <button type="button" onclick="alternarAbaAdm('apis')" id="tabBtnApis" class="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-gray-300 hover:text-white">
             <i class="fa-solid fa-plug mr-1"></i> API & Pix
           </button>
+                    <button type="button" onclick="alternarAbaAdm('saas')" id="tabBtnSaas" class="hidden rounded-xl border border-amber-400/40 bg-amber-400/15 px-4 py-2 text-xs font-black text-amber-300">
+            <i class="fa-solid fa-crown mr-1"></i> Lojas SaaS
+          </button>
+
           <button type="button" onclick="fecharPainelAdm()" class="rounded-xl border border-white/15 px-3.5 py-2 text-xs font-bold text-gray-400 hover:text-white">Sair</button>
         </div>
       </div>
@@ -1064,6 +1072,34 @@
           <i class="fa-solid fa-floppy-disk mr-1"></i> Salvar Alterações da Loja
         </button>
       </div>
+      <!-- ABA 4: SUPERADMIN SAAS (CRIAR E GERENCIAR LOJAS) -->
+      <div id="abaAdmSaas" class="mt-5 hidden space-y-4">
+        <div class="rounded-2xl border border-amber-400/40 bg-black/40 p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-xs font-black uppercase tracking-wider text-amber-400">+ Criar Novo Site para Revendedor</h3>
+            <span id="qtdLojasSaas" class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-400">0 ativas</span>
+          </div>
+          <div class="grid gap-2.5 sm:grid-cols-3">
+            <input type="text" id="saasNome" placeholder="Nome da Marca (ex: MegaPlay)" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            <input type="text" id="saasSlug" placeholder="Link único (ex: megaplay)" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            <input type="tel" id="saasZap" placeholder="WhatsApp com 55" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            <input type="email" id="saasEmail" placeholder="E-mail do revendedor" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            <input type="text" id="saasSenha" placeholder="Senha ADM dele" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+            <select id="saasCor" class="rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+              <option value="gold">Cor: Dourado</option>
+              <option value="emerald">Cor: Verde Esmeralda</option>
+              <option value="blue">Cor: Azul Royal</option>
+              <option value="purple">Cor: Roxo Neon</option>
+              <option value="red">Cor: Vermelho Cinema</option>
+              <option value="cyan">Cor: Azul Ciano</option>
+            </select>
+          </div>
+          <button type="button" onclick="criarLojaSaas()" class="gold-button mt-3 w-full rounded-xl py-3 text-xs font-black uppercase">
+            <i class="fa-solid fa-rocket mr-1"></i> Gerar Site do Revendedor
+          </button>
+        </div>
+        <div id="listaLojasSaas" class="space-y-2.5"></div>
+      </div>
 
       <!-- ABA 3: API DE PAGAMENTO (PIX) & API DO SERVIDOR IPTV -->
       <div id="abaAdmApis" class="mt-5 hidden space-y-4">
@@ -1120,11 +1156,150 @@
       </div>
     </div>
   </div>
+      <!-- ABA 4: PAINEL LOJAS SAAS (REVENDEDORES) -->
+      <div id="abaAdmSaas" class="mt-5 hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-gold/10 p-4">
+          <div>
+            <h3 class="text-sm font-black text-gold"><i class="fa-solid fa-crown mr-1"></i> Painel Master — Lojas SaaS</h3>
+            <p class="text-xs text-zinc-300">Gerencie todos os revendedores cadastrados, renove mensalidades (+30 dias) ou bloqueie.</p>
+          </div>
+          <button type="button" onclick="carregarTodasLojasAdm()" class="gold-button rounded-xl px-4 py-2 text-xs font-black">
+            <i class="fa-solid fa-rotate mr-1"></i> Atualizar Lista
+          </button>
+        </div>
+        <div id="listaLojasSuperAdm" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: APRESENTAÇÃO PARA REVENDEDORES -->
+  <div id="landingRevendaModal" class="modal-backdrop fixed inset-0 z-50 hidden overflow-y-auto p-3 sm:p-6">
+    <div class="mx-auto my-4 w-full max-w-3xl rounded-3xl border border-gold/40 bg-[#0d1017] p-6 shadow-2xl sm:p-8">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <span class="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-gold">
+          ✦ Plataforma Exclusiva Para Revendedores
+        </span>
+        <button type="button" onclick="fecharLandingRevenda()" class="grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="mt-6 text-center">
+        <h2 class="text-2xl font-black leading-tight text-white sm:text-4xl">
+          Tenha seu site profissional com <span class="gold-text">Pix automático e sua marca!</span>
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-xs leading-relaxed text-zinc-400 sm:text-sm">
+          Receba renovações direto na sua conta Mercado Pago, gerencie vencimentos com 1 clique no WhatsApp e personalize logo, capa e cores sem precisar saber programar.
+        </p>
+
+        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <button type="button" onclick="abrirFormCadastroRevenda()" class="gold-button rounded-xl px-7 py-4 text-xs font-black uppercase tracking-wider">
+            🚀 Criar Meu Site (5 Dias Grátis)
+          </button>
+          <button type="button" onclick="abrirModalAssinaturaRevenda()" class="rounded-xl border border-white/15 bg-white/5 px-6 py-4 text-xs font-bold text-white hover:border-gold/50">
+            💳 Ativar Plano Mensal (R$ 39,99/mês)
+          </button>
+        </div>
+        <p class="mt-3 text-[11px] text-zinc-400">✅ Sem cartão para testar • ✅ Plano completo por <strong class="text-gold">R$ 39,99/mês</strong></p>
+      </div>
+
+      <div class="mt-8 grid gap-3 sm:grid-cols-2">
+        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+          <h4 class="text-xs font-black text-gold">🎨 Personalização Total</h4>
+          <p class="mt-1 text-xs text-zinc-400">Coloque o nome da sua TV, sua logo, banner e escolha entre 6 temas de cores no seu painel ADM.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+          <h4 class="text-xs font-black text-gold">⚡ Pix Direto na Sua Conta</h4>
+          <p class="mt-1 text-xs text-zinc-400">Conecte seu token do Mercado Pago e receba o dinheiro das renovações direto na sua conta, sem intermediários.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+          <h4 class="text-xs font-black text-gold">📲 Cobrança em 1 Clique no Zap</h4>
+          <p class="mt-1 text-xs text-zinc-400">O painel separa quem está vencendo e abre o WhatsApp com a mensagem pronta e o link do seu site.</p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/40 p-4">
+          <h4 class="text-xs font-black text-gold">🔗 Link Exclusivo 24h</h4>
+          <p class="mt-1 text-xs text-zinc-400">Seu cliente consulta o vencimento, faz teste de velocidade e pede teste grátis direto pelo seu link.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FORMULÁRIO DE CADASTRO (5 DIAS GRÁTIS) -->
+  <div id="cadastroRevendaModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto p-4">
+    <div class="my-auto w-full max-w-md rounded-3xl border border-gold/40 bg-[#151515] p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[.2em] text-emerald-400">5 Dias Grátis • Sem Cartão</span>
+          <h3 class="mt-0.5 text-lg font-black text-white">Cadastrar Meu Site</h3>
+        </div>
+        <button type="button" onclick="fecharFormCadastroRevenda()" class="grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-zinc-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="formCadastroRevenda" class="mt-4 space-y-3">
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Nome da Sua Marca / Servidor</label>
+          <input type="text" id="cadRevMarca" required placeholder="Ex: MegaPlay TV" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Link Exclusivo (sem espaços ou acentos)</label>
+          <input type="text" id="cadRevSlug" required pattern="[a-z0-9-]+" placeholder="Ex: megaplay" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm lowercase text-white outline-none focus:border-gold">
+          <p class="mt-1 text-[10px] text-zinc-400">Seu site ficará: <strong class="text-gold">?loja=<span id="previewSlug">suamarca</span></strong></p>
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Seu WhatsApp com DDD</label>
+          <input type="tel" id="cadRevZap" required placeholder="Ex: 5582999999999" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-zinc-300">Crie uma Senha para seu Painel ADM</label>
+          <input type="password" id="cadRevSenha" required minlength="4" placeholder="Mínimo 4 dígitos" class="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-sm text-white outline-none focus:border-gold">
+        </div>
+        <button type="submit" id="btnSalvarNovoRev" class="gold-button mt-2 w-full rounded-xl py-3.5 text-xs font-black uppercase tracking-wider">
+          Criar Meu Site Agora (5 Dias Grátis)
+        </button>
+      </form>
+
+      <div id="boxSucessoRevenda" class="mt-4 hidden space-y-3 text-center">
+        <div class="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500/20 text-xl text-emerald-400"><i class="fa-solid fa-check"></i></div>
+        <h4 class="text-base font-black text-white">Site criado com 5 dias grátis!</h4>
+        <p class="text-xs text-zinc-400">Para abrir seu Painel ADM no seu novo site, toque <strong>5 vezes na logo do rodapé</strong> e digite sua senha:</p>
+        <div class="rounded-xl border border-gold/40 bg-black/60 p-3">
+          <p id="linkNovoRevendedor" class="break-all font-mono text-xs text-gold select-all"></p>
+        </div>
+        <button type="button" id="btnAcessarNovoSite" class="gold-button w-full rounded-xl py-3 text-xs font-black uppercase">Acessar Meu Novo Site</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ASSINATURA MENSAL R$ 39,99 (PIX) -->
+  <div id="assinaturaRevendaModal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl border border-gold/50 bg-[#151515] p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <h3 class="text-base font-black text-white">Ativar Plano Mensal (30 dias)</h3>
+        <button type="button" onclick="fecharModalAssinaturaRevenda()" class="grid h-8 w-8 place-items-center rounded-full bg-white/5 text-zinc-400"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="mt-4 space-y-3 text-xs text-zinc-300">
+        <p>Libere seu site por 30 dias com personalização completa de cores, logo, banner e cobrança Pix automática:</p>
+        <div class="rounded-xl border border-gold/30 bg-gold/10 p-3 text-center">
+          <span class="block text-[11px] text-zinc-300">Valor Mensal</span>
+          <strong class="text-2xl font-black gold-text">R$ 39,99 / mês</strong>
+        </div>
+        <div class="rounded-xl border border-white/10 bg-black/50 p-3">
+          <span class="block text-[10px] uppercase text-zinc-400">Chave Pix Oficial (E-mail):</span>
+          <div class="mt-1 flex items-center justify-between gap-2">
+            <strong id="chavePixMasterTxt" class="font-mono text-xs text-white select-all">dadosupport@gmail.com</strong>
+            <button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('chavePixMasterTxt').textContent); this.textContent='Copiado!'" class="rounded-lg bg-gold px-2.5 py-1 text-[11px] font-black text-black">Copiar Pix</button>
+          </div>
+        </div>
+        <input type="text" id="slugAtivacaoPix" placeholder="Digite o link do seu site (ex: megaplay)" class="w-full rounded-xl border border-white/15 bg-black/50 px-3.5 py-3 text-xs text-white outline-none focus:border-gold">
+                <button type="button" onclick="enviarComprovanteAtivacao()" class="gold-button w-full rounded-xl py-3.5 text-xs font-black uppercase">
+          <i class="fa-brands fa-whatsapp mr-1"></i> Enviar Comprovante e Ativar Agora
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
-        const SUPA_URL = 'https://' + 'iyporlvfgvhseiurusdh.supabase.co';
+            const SUPA_URL = 'https://' + 'blrltukphlmguhqxwmia.supabase.co';
+    const SUPA_KEY = 'sb_publishable_8u9eb1kEqveLFeIDkQtb0g_ywjN1b3-';
 
-    const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5cG9ybHZmZ3Zoc2VpdXJ1c2RoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzODkzNjgsImV4cCI6MjExMTk2NTM2OH0.qaGJCeQD1pueE5jyI2ZYpQg9EWx5nF9vgN0lWLURXwY';
 
     const URL_PARAMS = new URLSearchParams(window.location.search);
     const LOJA_SLUG = (URL_PARAMS.get('loja') || 'dado').toLowerCase().trim();
@@ -1756,7 +1931,184 @@
       document.getElementById('lblSrvToken').textContent = soApi ? `Chave API (${tipo.toUpperCase()})` : 'Senha ou Token API do Servidor';
     }
 
+        // --- SISTEMA DE REVENDEDORES + SUPER ADM (5 DIAS GRÁTIS) ---
+    function abrirLandingRevenda() {
+      document.getElementById('landingRevendaModal').classList.remove('hidden');
+    }
+    function fecharLandingRevenda() {
+      document.getElementById('landingRevendaModal').classList.add('hidden');
+    }
+    function abrirFormCadastroRevenda() {
+      fecharLandingRevenda();
+      document.getElementById('formCadastroRevenda').classList.remove('hidden');
+      document.getElementById('boxSucessoRevenda').classList.add('hidden');
+      document.getElementById('cadastroRevendaModal').classList.remove('hidden');
+      document.getElementById('cadastroRevendaModal').classList.add('flex');
+    }
+    function fecharFormCadastroRevenda() {
+      document.getElementById('cadastroRevendaModal').classList.add('hidden');
+      document.getElementById('cadastroRevendaModal').classList.remove('flex');
+    }
+    function abrirModalAssinaturaRevenda() {
+      fecharLandingRevenda();
+      if (LOJA_SLUG !== 'dado') document.getElementById('slugAtivacaoPix').value = LOJA_SLUG;
+      document.getElementById('assinaturaRevendaModal').classList.remove('hidden');
+      document.getElementById('assinaturaRevendaModal').classList.add('flex');
+    }
+    function fecharModalAssinaturaRevenda() {
+      document.getElementById('assinaturaRevendaModal').classList.add('hidden');
+      document.getElementById('assinaturaRevendaModal').classList.remove('flex');
+    }
+    function enviarComprovanteAtivacao() {
+      const slug = document.getElementById('slugAtivacaoPix').value.trim() || LOJA_SLUG;
+      const msg = encodeURIComponent(`Olá! Fiz o Pix de *R$ 39,99* para ativar/renovar meu site de revenda:\n\n🔗 Identificador do Site: *${slug}*\n\nSegue o comprovante!`);
+                        const zapMaster = '5582987075016';
+      window.open('https://wa.me/' + zapMaster + '?text=' + msg, '_blank');
+
+    }
+
+    document.getElementById('cadRevSlug').addEventListener('input', (e) => {
+      const limpo = e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '');
+      e.target.value = limpo;
+      document.getElementById('previewSlug').textContent = limpo || 'suamarca';
+    });
+
+    document.getElementById('formCadastroRevenda').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btnSalvarNovoRev');
+      const nome_marca = document.getElementById('cadRevMarca').value.trim();
+      const slug = document.getElementById('cadRevSlug').value.trim().toLowerCase();
+      const whatsapp = document.getElementById('cadRevZap').value.replace(/\D/g, '');
+      const senha = document.getElementById('cadRevSenha').value.trim();
+
+      if (slug.length < 3) return alert('Escolha um link com pelo menos 3 letras.');
+      btn.disabled = true;
+      btn.textContent = 'Criando seu site...';
+
+      try {
+        const existe = await supaReq(`revendedores?slug=eq.${encodeURIComponent(slug)}&select=slug`);
+        if (existe && existe.length > 0) {
+          alert('Esse nome de link já está em uso! Escolha outro.');
+          btn.disabled = false;
+          btn.textContent = 'Criar Meu Site Agora (5 Dias Grátis)';
+          return;
+        }
+
+        const trial = new Date();
+        trial.setDate(trial.getDate() + 5);
+        const vencimento_loja = trial.toISOString().split('T')[0];
+
+        await supaReq('revendedores', {
+          method: 'POST',
+          body: JSON.stringify({
+            slug, nome_marca, whatsapp, senha,
+            ativo: true,
+            vencimento_loja,
+            cor_tema: 'gold',
+            logo_url: 'logo.png',
+            capa_url: 'capa.png',
+            config_site: LOJA_ATUAL.config_site
+          })
+        });
+
+        const urlFinal = `${window.location.origin}${window.location.pathname}?loja=${slug}`;
+        document.getElementById('formCadastroRevenda').classList.add('hidden');
+        document.getElementById('boxSucessoRevenda').classList.remove('hidden');
+        document.getElementById('linkNovoRevendedor').textContent = urlFinal;
+        document.getElementById('btnAcessarNovoSite').onclick = () => window.location.href = urlFinal;
+      } catch (err) {
+        alert('Erro ao cadastrar. Verifique se a coluna vencimento_loja existe na tabela revendedores e se o INSERT está liberado no Supabase.');
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Criar Meu Site Agora (5 Dias Grátis)';
+      }
+    });
+
+    const _origAplicar = aplicarDadosLojaNaTela;
+    aplicarDadosLojaNaTela = function() {
+      _origAplicar();
+      if (LOJA_SLUG === 'dado') {
+        document.getElementById('tabBtnSaas')?.classList.remove('hidden');
+      } else if (LOJA_ATUAL.vencimento_loja) {
+        const hoje = new Date().toISOString().split('T')[0];
+        if (LOJA_ATUAL.vencimento_loja < hoje || LOJA_ATUAL.ativo === false) {
+          document.getElementById('lojaBloqueadaOverlay').classList.remove('hidden');
+          document.getElementById('lojaBloqueadaOverlay').classList.add('flex');
+          document.getElementById('lojaBloqueadaOverlay').innerHTML = `
+            <i class="fa-solid fa-lock text-4xl text-gold mb-3"></i>
+            <h2 class="text-xl font-black text-white">Período de Teste ou Mensalidade Expirada</h2>
+            <p class="mt-2 max-w-sm text-xs text-zinc-400">Ative seu plano mensal de R$ 39,99/mês para reativar seu site imediatamente.</p>
+            <button type="button" onclick="abrirModalAssinaturaRevenda()" class="gold-button mt-4 rounded-xl px-6 py-3 text-xs font-black uppercase">Ativar Meu Site Agora</button>`;
+        }
+      }
+    };
+
+    const _origAlternarAba = alternarAbaAdm;
+    alternarAbaAdm = function(aba) {
+      _origAlternarAba(aba);
+      const divLojas = document.getElementById('abaAdmSaas');
+      const btnLojas = document.getElementById('tabBtnSaas');
+      if (divLojas && btnLojas) {
+        const ativo = aba === 'saas';
+        divLojas.classList.toggle('hidden', !ativo);
+        if (ativo) {
+          btnLojas.className = 'gold-button rounded-xl px-4 py-2 text-xs font-extrabold';
+          carregarTodasLojasAdm();
+        } else {
+          btnLojas.className = 'rounded-xl border border-amber-400/40 bg-amber-400/15 px-4 py-2 text-xs font-black text-amber-300';
+        }
+      }
+    };
+
+    async function carregarTodasLojasAdm() {
+      const box = document.getElementById('listaLojasSuperAdm');
+      box.innerHTML = '<p class="text-xs text-zinc-400">Carregando lojas cadastradas...</p>';
+      const lojas = await supaReq('revendedores?order=nome_marca.asc');
+      const hoje = new Date().toISOString().split('T')[0];
+      box.innerHTML = lojas.map(l => {
+        const venc = l.vencimento_loja || '2099-12-31';
+        const expirado = venc < hoje || l.ativo === false;
+        const link = `${window.location.origin}${window.location.pathname}?loja=${l.slug}`;
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border ${expirado ? 'border-red-500/40' : 'border-white/10'} bg-black/40 p-3.5 text-xs">
+            <div>
+              <strong class="text-sm text-white">${l.nome_marca}</strong>
+              <span class="ml-2 rounded-full px-2 py-0.5 text-[10px] font-black ${expirado ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}">${expirado ? 'BLOQUEADO / VENCIDO' : 'ATIVO'}</span>
+              <p class="mt-1 text-zinc-400">Link: <strong class="text-gold">?loja=${l.slug}</strong> • Senha ADM: <strong>${l.senha}</strong> • Venc: <strong>${venc}</strong></p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="navigator.clipboard?.writeText('${link}'); alert('Link copiado!')" class="rounded-lg bg-white/10 px-2.5 py-1.5 font-bold text-white">Copiar Link</button>
+              <button type="button" onclick="renovarLojaSuperAdm('${l.slug}', '${venc}')" class="rounded-lg bg-emerald-500/20 px-2.5 py-1.5 font-bold text-emerald-300">+30 Dias</button>
+              <button type="button" onclick="alternarStatusLojaAdm('${l.slug}', ${l.ativo === false})" class="rounded-lg bg-amber-500/20 px-2.5 py-1.5 font-bold text-amber-300">${l.ativo === false ? 'Desbloquear' : 'Bloquear'}</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function renovarLojaSuperAdm(slug, vencAtual) {
+      const hoje = new Date().toISOString().split('T')[0];
+      const baseStr = vencAtual > hoje ? vencAtual : hoje;
+      const base = new Date(baseStr + 'T12:00:00');
+      base.setDate(base.getDate() + 30);
+      const novaData = base.toISOString().split('T')[0];
+      await supaReq(`revendedores?slug=eq.${encodeURIComponent(slug)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ativo: true, vencimento_loja: novaData })
+      });
+      carregarTodasLojasAdm();
+    }
+
+    async function alternarStatusLojaAdm(slug, novoAtivo) {
+      await supaReq(`revendedores?slug=eq.${encodeURIComponent(slug)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ativo: novoAtivo })
+      });
+      carregarTodasLojasAdm();
+    }
+
     carregarBancoDados();
+
   </script>
 </body>
 </html>
