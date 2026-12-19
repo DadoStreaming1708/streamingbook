@@ -2055,30 +2055,44 @@
       }
     };
 
+        document.getElementById('tabBtnSaas')?.addEventListener('click', () => {
+      setTimeout(carregarTodasLojasAdm, 100);
+    });
+
     async function carregarTodasLojasAdm() {
       const box = document.getElementById('listaLojasSuperAdm');
-      box.innerHTML = '<p class="text-xs text-zinc-400">Carregando lojas cadastradas...</p>';
-      const lojas = await supaReq('revendedores?order=nome_marca.asc');
-      const hoje = new Date().toISOString().split('T')[0];
-      box.innerHTML = lojas.map(l => {
-        const venc = l.vencimento_loja || '2099-12-31';
-        const expirado = venc < hoje || l.ativo === false;
-        const link = `${window.location.origin}${window.location.pathname}?loja=${l.slug}`;
-        return `
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border ${expirado ? 'border-red-500/40' : 'border-white/10'} bg-black/40 p-3.5 text-xs">
-            <div>
-              <strong class="text-sm text-white">${l.nome_marca}</strong>
-              <span class="ml-2 rounded-full px-2 py-0.5 text-[10px] font-black ${expirado ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}">${expirado ? 'BLOQUEADO / VENCIDO' : 'ATIVO'}</span>
-              <p class="mt-1 text-zinc-400">Link: <strong class="text-gold">?loja=${l.slug}</strong> • Senha ADM: <strong>${l.senha}</strong> • Venc: <strong>${venc}</strong></p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="navigator.clipboard?.writeText('${link}'); alert('Link copiado!')" class="rounded-lg bg-white/10 px-2.5 py-1.5 font-bold text-white">Copiar Link</button>
-              <button type="button" onclick="renovarLojaSuperAdm('${l.slug}', '${venc}')" class="rounded-lg bg-emerald-500/20 px-2.5 py-1.5 font-bold text-emerald-300">+30 Dias</button>
-              <button type="button" onclick="alternarStatusLojaAdm('${l.slug}', ${l.ativo === false})" class="rounded-lg bg-amber-500/20 px-2.5 py-1.5 font-bold text-amber-300">${l.ativo === false ? 'Desbloquear' : 'Bloquear'}</button>
-            </div>
-          </div>`;
-      }).join('');
+      if (!box) return;
+      box.innerHTML = '<p class="text-xs text-zinc-400">Buscando no banco...</p>';
+      try {
+        const lojas = await supaReq('revendedores?order=nome_marca.asc');
+        if (!Array.isArray(lojas) || lojas.length === 0) {
+          box.innerHTML = '<p class="text-xs text-amber-400">Nenhuma loja encontrada na tabela revendedores.</p>';
+          return;
+        }
+        const hoje = new Date().toISOString().split('T')[0];
+        box.innerHTML = lojas.map(l => {
+          const venc = l.vencimento_loja || '2099-12-31';
+          const expirado = venc < hoje || l.ativo === false;
+          const link = `${window.location.origin}${window.location.pathname}?loja=${l.slug}`;
+          return `
+            <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border ${expirado ? 'border-red-500/40' : 'border-white/10'} bg-black/40 p-3.5 text-xs">
+              <div>
+                <strong class="text-sm text-white">${l.nome_marca}</strong>
+                <span class="ml-2 rounded-full px-2 py-0.5 text-[10px] font-black ${expirado ? 'bg-red-500/20 text-red-400' : 'bg-emerald-500/20 text-emerald-400'}">${expirado ? 'BLOQUEADO / VENCIDO' : 'ATIVO'}</span>
+                <p class="mt-1 text-zinc-400">Link: <strong class="text-gold">?loja=${l.slug}</strong> • Senha: <strong>${l.senha}</strong> • Venc: <strong>${venc}</strong></p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="navigator.clipboard?.writeText('${link}'); alert('Link copiado!')" class="rounded-lg bg-white/10 px-2.5 py-1.5 font-bold text-white">Copiar Link</button>
+                <button type="button" onclick="renovarLojaSuperAdm('${l.slug}', '${venc}')" class="rounded-lg bg-emerald-500/20 px-2.5 py-1.5 font-bold text-emerald-300">+30 Dias</button>
+                <button type="button" onclick="alternarStatusLojaAdm('${l.slug}', ${l.ativo === false})" class="rounded-lg bg-amber-500/20 px-2.5 py-1.5 font-bold text-amber-300">${l.ativo === false ? 'Desbloquear' : 'Bloquear'}</button>
+              </div>
+            </div>`;
+        }).join('');
+      } catch (err) {
+        box.innerHTML = `<p class="text-xs text-red-400">Erro Supabase: ${err.message || JSON.stringify(err)}</p>`;
+      }
     }
+
 
     async function renovarLojaSuperAdm(slug, vencAtual) {
       const hoje = new Date().toISOString().split('T')[0];
