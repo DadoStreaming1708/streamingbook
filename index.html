@@ -2105,21 +2105,3 @@
   </script>
 </body>
 </html>
-      body: JSON.stringify({ ativo: true, vencimento_loja: novaData })
-      });
-      carregarTodasLojasAdm();
-    }
-
-    async function alternarStatusLojaAdm(slug, novoAtivo) {
-      await supaReq(`revendedores?slug=eq.${encodeURIComponent(slug)}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ ativo: novoAtivo })
-      });
-      carregarTodasLojasAdm();
-    }
-
-    carregarBancoDados();
-
-  </script>
-</body>
-</html>
