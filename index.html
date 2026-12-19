@@ -345,55 +345,23 @@
         <p class="mt-2 text-xs text-zinc-400">Disponíveis na loja da sua Smart TV, TV Box, Celular ou Computador.</p>
       </div>
 
-      <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="brasil.jpg" alt="Brasil IPTV" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">Brasil IPTV</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
+            <style>
+        @keyframes deslizarApps {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .trilho-apps {
+          display: flex;
+          width: max-content;
+          animation: deslizarApps 24s linear infinite;
+        }
+        .trilho-apps:hover { animation-play-state: paused; }
+      </style>
 
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="hdplayer.jpg" alt="HD Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">HD Player</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
-
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="flexplayer.png" alt="Flex Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">Flex Player</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
-
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="fastplayer.png" alt="Fast Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">Fast Player</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
-
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="seeplay.png" alt="See Play" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">See Play</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
-
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="purple.jpg" alt="Purple Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">Purple Player</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
-
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="iptvio.jpg" alt="IPTV Player io" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">IPTV Player io</p>
-          <span class="text-[10px] text-zinc-400">Smart TV • TV Android</span>
-        </div>
-
-        <div class="glass flex flex-col items-center rounded-2xl border border-white/[0.07] p-4 text-center transition hover:border-gold/40">
-          <img src="max.jpg" alt="Max Player" class="h-14 w-14 rounded-xl object-contain p-1 bg-black/40 shadow-md" />
-          <p class="mt-2.5 text-xs font-bold text-white">Max Player</p>
-          <span class="text-[10px] text-zinc-400">TV • Android • Celular • PC</span>
-        </div>
+      <div class="relative mt-7 overflow-hidden py-2">
+        <div id="carrosselAppsDinamico" class="trilho-apps gap-3"></div>
       </div>
+
     </section>
 
     <!-- RENOVAÇÃO & ÁREA DE REVENDEDOR -->
@@ -647,14 +615,16 @@
           <div class="rounded-2xl border border-white/10 bg-black/40 p-4 text-center">
             <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 text-base font-black text-gold">1x</span>
             <p class="mt-2.5 text-sm font-black text-white">1 Indicação Ativada</p>
-            <p class="mt-1 text-xs text-gold font-bold">50% DE DESCONTO</p>
-            <p class="mt-1 text-[11px] text-zinc-400">Sua próxima mensalidade sai pela metade do preço automaticamente.</p>
+                        <p id="ind1TituloTxt" class="mt-1 text-xs text-gold font-bold">50% DE DESCONTO</p>
+            <p id="ind1DescTxt" class="mt-1 text-[11px] text-zinc-400">Sua próxima mensalidade sai pela metade do preço automaticamente.</p>
+
           </div>
           <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.06] p-4 text-center">
             <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 text-base font-black text-emerald-400">2x</span>
             <p class="mt-2.5 text-sm font-black text-white">2 Indicações Ativadas</p>
-            <p class="mt-1 text-xs text-emerald-400 font-bold">1 MÊS 100% GRÁTIS</p>
-            <p class="mt-1 text-[11px] text-zinc-400">Renovamos mais 30 dias completos no seu acesso sem você pagar nada.</p>
+                        <p id="ind2TituloTxt" class="mt-1 text-xs text-emerald-400 font-bold">1 MÊS 100% GRÁTIS</p>
+            <p id="ind2DescTxt" class="mt-1 text-[11px] text-zinc-400">Renovamos mais 30 dias completos no seu acesso sem você pagar nada.</p>
+
           </div>
         </div>
 
@@ -1043,6 +1013,32 @@
             <div>
               <label class="mb-1 block text-xs text-gray-400">Semestral (6 Meses - R$)</label>
               <input type="number" step="0.01" id="cfgSemestral" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-sm text-white">
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-black/30 p-4 space-y-3">
+          <h3 class="text-xs font-black uppercase tracking-wider text-gold">Aplicativos do Seu Servidor & Indique e Ganhe</h3>
+          <div>
+            <label class="mb-1 block text-xs text-gray-400">Aplicativos Compatíveis (separe por vírgula — passa em carrossel)</label>
+            <input type="text" id="cfgAppsLista" placeholder="Ex: IBO Player, XCIPTV, IPTV Smarters, Bob Player, Brasil IPTV, HD Player" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2.5 text-xs text-white">
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs font-bold text-gray-300">Exibir seção "Indique e Ganhe" no site?</span>
+            <select id="cfgIndAtivo" class="rounded-xl border border-white/15 bg-black/50 px-3 py-1.5 text-xs text-white">
+              <option value="sim">Sim (Ativado)</option>
+              <option value="nao">Não (Ocultar)</option>
+            </select>
+          </div>
+          <div class="grid gap-2.5 sm:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-[11px] text-gray-400">Prêmio 1 Indicação (Título)</label>
+              <input type="text" id="cfgInd1Titulo" placeholder="50% DE DESCONTO" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+              <input type="text" id="cfgInd1Desc" placeholder="Descrição do prêmio 1..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="mb-1 block text-[11px] text-gray-400">Prêmio 2 Indicações (Título)</label>
+              <input type="text" id="cfgInd2Titulo" placeholder="1 MÊS 100% GRÁTIS" class="w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
+              <input type="text" id="cfgInd2Desc" placeholder="Descrição do prêmio 2..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-black/50 px-3 py-2 text-xs text-white">
             </div>
           </div>
         </div>
@@ -2115,8 +2111,65 @@
       carregarTodasLojasAdm();
     }
 
-    carregarBancoDados();
+        // --- CARROSSEL DE APLICATIVOS + EDITOR DE INDICAÇÕES ---
+    function renderizarCarrosselApps() {
+      const trilho = document.getElementById('carrosselAppsDinamico');
+      if (!trilho) return;
+      const cfg = LOJA_ATUAL.config_site || {};
+      const textoApps = cfg.apps_lista || 'IBO Player Pro, XCIPTV, IPTV Smarters, Bob Player, Brasil IPTV, HD Player, WPlay, TiviMate, DuplexPlay, Max Player';
+      const lista = textoApps.split(',').map(s => s.trim()).filter(Boolean);
+      const duplicada = [...lista, ...lista];
 
+      trilho.innerHTML = duplicada.map(nome => `
+        <div class="glass flex min-w-[165px] items-center gap-3 rounded-2xl border border-white/10 px-4 py-3 transition hover:border-gold/50">
+          <div class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
+            <i class="fa-solid fa-tv text-base"></i>
+          </div>
+          <div class="text-left">
+            <p class="text-xs font-extrabold text-white whitespace-nowrap">${nome}</p>
+            <span class="block text-[10px] text-zinc-400">Smart TV • Android</span>
+          </div>
+        </div>
+      `).join('');
+
+      const secInd = document.getElementById('indicacao');
+      if (secInd) secInd.classList.toggle('hidden', cfg.ind_ativo === 'nao');
+      if (cfg.ind1_titulo) document.getElementById('ind1TituloTxt').textContent = cfg.ind1_titulo;
+      if (cfg.ind1_desc) document.getElementById('ind1DescTxt').textContent = cfg.ind1_desc;
+      if (cfg.ind2_titulo) document.getElementById('ind2TituloTxt').textContent = cfg.ind2_titulo;
+      if (cfg.ind2_desc) document.getElementById('ind2DescTxt').textContent = cfg.ind2_desc;
+    }
+
+    const _origAplicar2 = aplicarDadosLojaNaTela;
+    aplicarDadosLojaNaTela = function() {
+      _origAplicar2();
+      renderizarCarrosselApps();
+      const cfg = LOJA_ATUAL.config_site || {};
+      if (document.getElementById('cfgAppsLista')) {
+        document.getElementById('cfgAppsLista').value = cfg.apps_lista || 'IBO Player Pro, XCIPTV, IPTV Smarters, Bob Player, Brasil IPTV, HD Player, WPlay, TiviMate, DuplexPlay, Max Player';
+        document.getElementById('cfgIndAtivo').value = cfg.ind_ativo || 'sim';
+        document.getElementById('cfgInd1Titulo').value = cfg.ind1_titulo || '50% DE DESCONTO';
+        document.getElementById('cfgInd1Desc').value = cfg.ind1_desc || 'Sua próxima mensalidade sai pela metade do preço automaticamente.';
+        document.getElementById('cfgInd2Titulo').value = cfg.ind2_titulo || '1 MÊS 100% GRÁTIS';
+        document.getElementById('cfgInd2Desc').value = cfg.ind2_desc || 'Renovamos mais 30 dias completos no seu acesso sem você pagar nada.';
+      }
+    };
+
+    const _origSalvarConfig = salvarConfigLoja;
+    salvarConfigLoja = async function() {
+      LOJA_ATUAL.config_site = {
+        ...(LOJA_ATUAL.config_site || {}),
+        apps_lista: document.getElementById('cfgAppsLista')?.value.trim() || '',
+        ind_ativo: document.getElementById('cfgIndAtivo')?.value || 'sim',
+        ind1_titulo: document.getElementById('cfgInd1Titulo')?.value.trim() || '',
+        ind1_desc: document.getElementById('cfgInd1Desc')?.value.trim() || '',
+        ind2_titulo: document.getElementById('cfgInd2Titulo')?.value.trim() || '',
+        ind2_desc: document.getElementById('cfgInd2Desc')?.value.trim() || ''
+      };
+      await _origSalvarConfig();
+    };
+
+    carregarBancoDados();
   </script>
 </body>
 </html>
