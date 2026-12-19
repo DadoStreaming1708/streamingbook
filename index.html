@@ -1098,7 +1098,14 @@
             <i class="fa-solid fa-rocket mr-1"></i> Gerar Site do Revendedor
           </button>
         </div>
-        <div id="listaLojasSaas" class="space-y-2.5"></div>
+        <div class="flex items-center justify-between pt-2">
+          <span class="text-xs font-black text-gold">Revendedores Cadastrados (Renovar / Bloquear)</span>
+          <button type="button" onclick="carregarTodasLojasAdm()" class="rounded-lg bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white">
+            <i class="fa-solid fa-rotate mr-1"></i> Atualizar Lista
+          </button>
+        </div>
+        <div id="listaLojasSuperAdm" class="space-y-2.5"></div>
+
       </div>
 
       <!-- ABA 3: API DE PAGAMENTO (PIX) & API DO SERVIDOR IPTV -->
@@ -1156,21 +1163,7 @@
       </div>
     </div>
   </div>
-      <!-- ABA 4: PAINEL LOJAS SAAS (REVENDEDORES) -->
-      <div id="abaAdmSaas" class="mt-5 hidden space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-gold/30 bg-gold/10 p-4">
-          <div>
-            <h3 class="text-sm font-black text-gold"><i class="fa-solid fa-crown mr-1"></i> Painel Master — Lojas SaaS</h3>
-            <p class="text-xs text-zinc-300">Gerencie todos os revendedores cadastrados, renove mensalidades (+30 dias) ou bloqueie.</p>
-          </div>
-          <button type="button" onclick="carregarTodasLojasAdm()" class="gold-button rounded-xl px-4 py-2 text-xs font-black">
-            <i class="fa-solid fa-rotate mr-1"></i> Atualizar Lista
-          </button>
-        </div>
-        <div id="listaLojasSuperAdm" class="space-y-2.5"></div>
-      </div>
-    </div>
-  </div>
+      
 
   <!-- MODAL 1: APRESENTAÇÃO PARA REVENDEDORES -->
   <div id="landingRevendaModal" class="modal-backdrop fixed inset-0 z-50 hidden overflow-y-auto p-3 sm:p-6">
@@ -2095,6 +2088,24 @@
       await supaReq(`revendedores?slug=eq.${encodeURIComponent(slug)}`, {
         method: 'PATCH',
         body: JSON.stringify({ ativo: true, vencimento_loja: novaData })
+      });
+      carregarTodasLojasAdm();
+    }
+
+    async function alternarStatusLojaAdm(slug, novoAtivo) {
+      await supaReq(`revendedores?slug=eq.${encodeURIComponent(slug)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ ativo: novoAtivo })
+      });
+      carregarTodasLojasAdm();
+    }
+
+    carregarBancoDados();
+
+  </script>
+</body>
+</html>
+      body: JSON.stringify({ ativo: true, vencimento_loja: novaData })
       });
       carregarTodasLojasAdm();
     }
